@@ -1,0 +1,7 @@
+# Dependencias del launcher/empaquetado de escritorio.
+# Incluye el runtime del backend para que el archivo sea autosuficiente.
+-r requirements.txt
+
+pyinstaller>=6.0
+pywebview>=6.0
+pillow>=10.0

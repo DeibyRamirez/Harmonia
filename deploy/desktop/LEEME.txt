@@ -1,0 +1,52 @@
+HARMONIA · Aplicación de escritorio
+==========================================
+
+Abrir: doble clic en Harmonia.exe
+
+La primera vez tarda unos segundos en arrancar. La ventana se abre cuando la
+API local está lista. Al cerrar la ventana se apaga el servidor.
+
+REQUISITOS
+- Windows 10/11 de 64 bits.
+- Microsoft Edge WebView2 (incluido en Windows 11 y en Edge actualizado).
+  Si la ventana no abre, instala el runtime:
+  https://developer.microsoft.com/microsoft-edge/webview2/
+
+DATOS
+Esta carpeta es portable: todo se guarda aquí.
+  data\      base de datos, configuración de modelos y memoria de chats
+             (data\chat_memory.db: un historial independiente por agente)
+  media\     imágenes y vídeos generados
+  logs\      logs y diagnóstico
+  outputs\   resultados de los agentes
+  agents_custom\  agentes .md editables
+
+No muevas solo el .exe: copia la carpeta completa. Instálala en una ruta
+escribible (por ejemplo %LOCALAPPDATA%\Programs\Harmonia), no en
+Program Files.
+
+CONFIGURACIÓN
+1. Abre Configuración → Conexiones de proveedores y pega tus API keys.
+2. En Modelos asigna proveedor/modelo a fast, reasoning y code.
+3. Ollama funciona en local sin key: http://localhost:11434
+
+Las claves se guardan en claro en data\llm_config.json y
+data\llm_connections.json. No compartas la carpeta con tus claves.
+
+MIGRAR TU CONFIGURACIÓN
+Copia data\ (configuración y data\chat_memory.db) y agents_custom\ desde tu
+instalación anterior a esta carpeta antes de abrir el programa. Si vienes de
+una versión con data\chats\*.json, se migran solos a chat_memory.db al abrir.
+No copies .env si vas a compartir la carpeta.
+
+OPCIONES DE ARRANQUE
+  Harmonia.exe --port 8765        puerto fijo
+  Harmonia.exe --browser          abrir en el navegador
+  Harmonia.exe --debug            DevTools de WebView2
+  Harmonia.exe --server-only      solo API (para diagnóstico)
+
+PROBLEMAS
+Si no abre, revisa logs\desktop.log y logs\desktop-crash.log.
+El .exe no está firmado: SmartScreen puede pedir confirmación la primera vez.
+
+

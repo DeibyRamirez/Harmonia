@@ -1,0 +1,63 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual Environment
+venv/
+.venv/
+entorno_crewai/
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Data
+data/
+media/
+outputs/
+*.db
+*.sqlite
+*.sqlite3
+
+# Build
+dist/
+build/
+dist-debug/
+build-debug/
+*.egg-info/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# MCP
+node_modules/
+.npx/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+# Perfiles personales de agentes (no publicar)
+agents_custom/*
+!agents_custom/.gitkeep

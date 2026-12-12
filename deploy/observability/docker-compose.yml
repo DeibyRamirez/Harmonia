@@ -1,0 +1,40 @@
+# Stack de observabilidad local: Prometheus + Grafana
+#
+# Uso:
+#   cd deploy/observability
+#   docker compose up -d
+#
+#   Prometheus: http://localhost:9090
+#   Grafana:    http://localhost:3000  (admin / admin)
+#
+# Requiere que la API esté corriendo y accesible desde el contenedor.
+# Por defecto la API escucha en 127.0.0.1; para este stack usa:
+#   python main.py api --host 0.0.0.0
+# Solo en una red de confianza: la API no tiene autenticación.
+services:
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: agentes-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: agentes-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
