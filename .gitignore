@@ -44,6 +44,8 @@ dist/
 build/
 dist-debug/
 build-debug/
+dist_release/
+build_release/
 *.egg-info/
 
 # Frontend
