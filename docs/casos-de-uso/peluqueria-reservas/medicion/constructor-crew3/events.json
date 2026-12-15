@@ -1,0 +1,147 @@
+[
+  {
+    "type": "event",
+    "topic": "crew.started",
+    "payload": {
+      "crew_id": "875f905a",
+      "tema": "Sistema web local de reservas para una peluquería. Lee y obedece el brief cerrado en docs/casos-de-uso/peluqueria-reservas/00-brief.md. No amplíes el alcance ni propongas infraestructura fuera de lo indicado. Guarda tu entregable con write_file en la ruta que corresponde a tu rol dentro de docs/casos-de-uso/peluqueria-reservas/raw/.",
+      "pipeline": "custom_pipeline",
+      "custom_agent_id": null
+    },
+    "event_id": "96ad478b",
+    "timestamp": "2026-12-14T19:46:57.483366",
+    "source": null,
+    "correlation_id": "875f905a",
+    "_recv_monotonic": 272246.6449245,
+    "_recv_utc": "2026-12-14T19:46:57.483366+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.running",
+    "payload": {
+      "crew_id": "875f905a"
+    },
+    "event_id": "8565ecfc",
+    "timestamp": "2026-12-14T19:46:57.497605",
+    "source": null,
+    "correlation_id": "875f905a",
+    "_recv_monotonic": 272246.6589862,
+    "_recv_utc": "2026-12-14T19:46:57.500712+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.started",
+    "payload": {
+      "agent": "Ingeniero de Software Constructor"
+    },
+    "event_id": "71b1224e",
+    "timestamp": "2026-12-14T19:46:57.497605",
+    "source": null,
+    "correlation_id": "875f905a",
+    "_recv_monotonic": 272246.6594323,
+    "_recv_utc": "2026-12-14T19:46:57.500712+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 17
+    },
+    "event_id": "80d22deb",
+    "timestamp": "2026-12-14T19:47:00.134246",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272249.3059344,
+    "_recv_utc": "2026-12-14T19:47:00.147065+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 4
+    },
+    "event_id": "0c6576c4",
+    "timestamp": "2026-12-14T19:47:00.969581",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272250.1360324,
+    "_recv_utc": "2026-12-14T19:47:00.972671+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "0b11f807",
+    "timestamp": "2026-12-14T19:47:01.708832",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272250.8779912,
+    "_recv_utc": "2026-12-14T19:47:01.718328+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "92b8d181",
+    "timestamp": "2026-12-14T19:47:11.326728",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272260.4954112,
+    "_recv_utc": "2026-12-14T19:47:11.326728+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "task.completed",
+    "payload": {
+      "task": "Eres Constructor de Código. Tu tarea: generar la documentación COMPLETA del proy",
+      "agent": "Ingeniero de Software Constructor"
+    },
+    "event_id": "e81781b1",
+    "timestamp": "2026-12-14T19:47:54.292805",
+    "source": null,
+    "correlation_id": "875f905a",
+    "_recv_monotonic": 272303.4604983,
+    "_recv_utc": "2026-12-14T19:47:54.292805+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.completed",
+    "payload": {
+      "agent": "Ingeniero de Software Constructor",
+      "task": "Eres Constructor de Código. Tu tarea: generar la documentación COMPLETA del proy"
+    },
+    "event_id": "ca22083c",
+    "timestamp": "2026-12-14T19:47:54.292805",
+    "source": null,
+    "correlation_id": "875f905a",
+    "_recv_monotonic": 272303.4981171,
+    "_recv_utc": "2026-12-14T19:47:54.329124+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.completed",
+    "payload": {
+      "crew_id": "875f905a",
+      "result_preview": "# Documentación del proyecto \"Sistema de Reservas para Peluquería\"\n\n**Estado de ejecución real**\n- `list_files docs/` (recursivo): confirmado que `docs/` ya existía con `README.md`, `architecture.md`,",
+      "duration_seconds": 56.881624
+    },
+    "event_id": "3ad6507d",
+    "timestamp": "2026-12-14T19:47:54.372847",
+    "source": null,
+    "correlation_id": "875f905a",
+    "_recv_monotonic": 272303.5403662,
+    "_recv_utc": "2026-12-14T19:47:54.372847+00:00"
+  }
+]

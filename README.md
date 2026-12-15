@@ -395,6 +395,8 @@ Checklist rápido:
 ## Documentación
 
 - [`docs/desktop.md`](docs/desktop.md) — app de escritorio, build y datos.
+- [`docs/teams.md`](docs/teams.md) — motor de equipos (modo proyecto): plan,
+  requisitos, arquitectura, código, pruebas, revisión y documentación.
 - [`docs/audit-2026-12-11.md`](docs/audit-2026-12-11.md) — auditoría de
   completitud, integración, seguridad y repo.
 - [`SECURITY.md`](SECURITY.md) — modelo de amenazas y endurecimiento.

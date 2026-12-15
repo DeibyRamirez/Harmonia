@@ -1,0 +1,193 @@
+[
+  {
+    "type": "event",
+    "topic": "crew.started",
+    "payload": {
+      "crew_id": "d3f761b8",
+      "tema": "Sistema web local de reservas para una peluquería. Lee y obedece el brief cerrado en docs/casos-de-uso/peluqueria-reservas/00-brief.md. No amplíes el alcance ni propongas infraestructura fuera de lo indicado. Guarda tu entregable con write_file en la ruta que corresponde a tu rol dentro de docs/casos-de-uso/peluqueria-reservas/raw/.",
+      "pipeline": "custom_pipeline",
+      "custom_agent_id": null
+    },
+    "event_id": "62ec4128",
+    "timestamp": "2026-12-14T17:12:19.932671",
+    "source": null,
+    "correlation_id": "d3f761b8",
+    "_recv_monotonic": 262969.0514561,
+    "_recv_utc": "2026-12-14T17:12:19.932671+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.running",
+    "payload": {
+      "crew_id": "d3f761b8"
+    },
+    "event_id": "9d1dd042",
+    "timestamp": "2026-12-14T17:12:19.963138",
+    "source": null,
+    "correlation_id": "d3f761b8",
+    "_recv_monotonic": 262969.0847329,
+    "_recv_utc": "2026-12-14T17:12:19.963138+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.started",
+    "payload": {
+      "agent": "Desarrollador de Software Full-Stack"
+    },
+    "event_id": "f03e32b7",
+    "timestamp": "2026-12-14T17:12:19.963138",
+    "source": null,
+    "correlation_id": "d3f761b8",
+    "_recv_monotonic": 262969.0852304,
+    "_recv_utc": "2026-12-14T17:12:19.963138+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 2
+    },
+    "event_id": "06fd4955",
+    "timestamp": "2026-12-14T17:12:22.609244",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 262971.7301876,
+    "_recv_utc": "2026-12-14T17:12:22.614535+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 4
+    },
+    "event_id": "55dec03f",
+    "timestamp": "2026-12-14T17:12:25.169381",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 262974.2929433,
+    "_recv_utc": "2026-12-14T17:12:25.176432+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 5
+    },
+    "event_id": "8ee990ec",
+    "timestamp": "2026-12-14T17:12:28.202308",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 262977.3245067,
+    "_recv_utc": "2026-12-14T17:12:28.208562+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 7
+    },
+    "event_id": "83d64757",
+    "timestamp": "2026-12-14T17:12:31.351025",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 262980.4722257,
+    "_recv_utc": "2026-12-14T17:12:31.352603+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "49c690b0",
+    "timestamp": "2026-12-14T17:12:34.514747",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 262983.6401025,
+    "_recv_utc": "2026-12-14T17:12:34.524396+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 2
+    },
+    "event_id": "97654f83",
+    "timestamp": "2026-12-14T17:14:44.362680",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 263113.4846161,
+    "_recv_utc": "2026-12-14T17:14:44.369083+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 26
+    },
+    "event_id": "2479a58b",
+    "timestamp": "2026-12-14T17:14:46.638999",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 263115.7596748,
+    "_recv_utc": "2026-12-14T17:14:46.644109+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "2f0c123e",
+    "timestamp": "2026-12-14T17:14:50.035307",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 263119.1601344,
+    "_recv_utc": "2026-12-14T17:14:50.035307+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 15
+    },
+    "event_id": "a0991255",
+    "timestamp": "2026-12-14T17:15:09.657824",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 263138.7872766,
+    "_recv_utc": "2026-12-14T17:15:09.670462+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.failed",
+    "payload": {
+      "crew_id": "d3f761b8",
+      "error": "Invalid response from LLM call - None or empty."
+    },
+    "event_id": "83e93ff1",
+    "timestamp": "2026-12-14T17:17:55.881669",
+    "source": null,
+    "correlation_id": "d3f761b8",
+    "_recv_monotonic": 263305.008183,
+    "_recv_utc": "2026-12-14T17:17:55.881669+00:00"
+  }
+]

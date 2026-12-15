@@ -19,6 +19,7 @@ from src.api.routes import (
     pool,
     schedules,
     tasks,
+    teams,
 )
 from src.api.websocket import router as ws_router
 from src.config.settings import settings
@@ -138,6 +139,7 @@ def create_app() -> FastAPI:
     app.include_router(tasks.router)
     app.include_router(mcp.router)
     app.include_router(connections.router)
+    app.include_router(teams.router)
     app.include_router(ws_router)
 
     # ============================================

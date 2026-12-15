@@ -1,0 +1,132 @@
+[
+  {
+    "type": "event",
+    "topic": "crew.started",
+    "payload": {
+      "crew_id": "60e2dafe",
+      "tema": "Sistema web local de reservas para una peluquería. Lee y obedece el brief cerrado en docs/casos-de-uso/peluqueria-reservas/00-brief.md. No amplíes el alcance ni propongas infraestructura fuera de lo indicado. Guarda tu entregable con write_file en la ruta que corresponde a tu rol dentro de docs/casos-de-uso/peluqueria-reservas/raw/.",
+      "pipeline": "custom_pipeline",
+      "custom_agent_id": null
+    },
+    "event_id": "12dbe032",
+    "timestamp": "2026-12-14T16:21:26.390890",
+    "source": null,
+    "correlation_id": "60e2dafe",
+    "_recv_monotonic": 259915.5117597,
+    "_recv_utc": "2026-12-14T16:21:26.395873+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.running",
+    "payload": {
+      "crew_id": "60e2dafe"
+    },
+    "event_id": "e8a378fb",
+    "timestamp": "2026-12-14T16:21:26.403993",
+    "source": null,
+    "correlation_id": "60e2dafe",
+    "_recv_monotonic": 259915.5262595,
+    "_recv_utc": "2026-12-14T16:21:26.403993+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.started",
+    "payload": {
+      "agent": "Desarrollador de Software Full-Stack"
+    },
+    "event_id": "bf5adfe1",
+    "timestamp": "2026-12-14T16:21:26.403993",
+    "source": null,
+    "correlation_id": "60e2dafe",
+    "_recv_monotonic": 259915.5264654,
+    "_recv_utc": "2026-12-14T16:21:26.403993+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 2
+    },
+    "event_id": "50753409",
+    "timestamp": "2026-12-14T16:21:29.081073",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259918.20167,
+    "_recv_utc": "2026-12-14T16:21:29.083903+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 4
+    },
+    "event_id": "61312906",
+    "timestamp": "2026-12-14T16:21:31.738716",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259920.8605614,
+    "_recv_utc": "2026-12-14T16:21:31.743581+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 2
+    },
+    "event_id": "6bc533fb",
+    "timestamp": "2026-12-14T16:21:33.375625",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259922.4984588,
+    "_recv_utc": "2026-12-14T16:21:33.382524+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "task.completed",
+    "payload": {
+      "task": "Escribe un archivo de prueba hola.txt con contenido 'hola' en proyectos/peluquer",
+      "agent": "Desarrollador de Software Full-Stack"
+    },
+    "event_id": "c511d78b",
+    "timestamp": "2026-12-14T16:21:38.459376",
+    "source": null,
+    "correlation_id": "60e2dafe",
+    "_recv_monotonic": 259927.5790262,
+    "_recv_utc": "2026-12-14T16:21:38.463405+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.completed",
+    "payload": {
+      "agent": "Desarrollador de Software Full-Stack",
+      "task": "Escribe un archivo de prueba hola.txt con contenido 'hola' en proyectos/peluquer"
+    },
+    "event_id": "43c4239f",
+    "timestamp": "2026-12-14T16:21:38.461389",
+    "source": null,
+    "correlation_id": "60e2dafe",
+    "_recv_monotonic": 259927.5793829,
+    "_recv_utc": "2026-12-14T16:21:38.463405+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.completed",
+    "payload": {
+      "crew_id": "60e2dafe",
+      "result_preview": "**Archivos creados o modificados**\n- `proyectos/peluqueria-reservas/hola.txt` (4 bytes). Contenido exacto: `hola` (sin salto de línea final).\n- Creado con `write_file` y `create_dirs: true`, ya que la",
+      "duration_seconds": 12.14944
+    },
+    "event_id": "64dc22c3",
+    "timestamp": "2026-12-14T16:21:38.551968",
+    "source": null,
+    "correlation_id": "60e2dafe",
+    "_recv_monotonic": 259927.670282,
+    "_recv_utc": "2026-12-14T16:21:38.554719+00:00"
+  }
+]

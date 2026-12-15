@@ -1,0 +1,9 @@
+verbose: false
+memory_enabled: false
+cache_enabled: false
+custom_pipeline:
+  - agent_id: "custom:desarrollador"
+    model: "reasoning"
+    tools: ["read_file", "list_files", "write_file"]
+    max_iter: 5
+    task: "Escribe un archivo de prueba hola.txt con contenido 'hola' en proyectos/peluqueria-reservas/."

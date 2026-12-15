@@ -1,0 +1,36 @@
+verbose: false
+memory_enabled: false
+cache_enabled: false
+custom_pipeline:
+  - agent_id: "custom:constructor-codigo"
+    model: "opencode:kimi-k3"
+    tools: ["read_file", "list_files", "write_file", "run_command"]
+    max_iter: 20
+    task: |
+      Eres Constructor de Código. Tu tarea: generar la documentación COMPLETA del proyecto "Sistema de Reservas para Peluquería" en el directorio `docs/` de la raíz del proyecto (C:\Users\deiby\sistema_agentes\docs\).
+
+      **DEBES CREAR EXACTAMENTE ESTOS 5 ARCHIVOS:**
+      1. `docs/README.md` - Visión general, cómo ejecutar, stack, reglas de negocio
+      2. `docs/ARQUITECTURA.md` - C4 simplificado, modelo de datos, endpoints, ADRs
+      3. `docs/REGLAS_NEGOCIO.md` - Las 8 reglas (C1-C8) del brief + criterios C1-C8
+      4. `docs/DESARROLLO.md` - Cómo desarrollar, tests, convenciones, checklist
+      5. `docs/CHANGELOG.md` - Historial de versiones (v1.0.0 - 2026-12-14)
+
+      **FLUJO OBLIGATORIO:**
+      1. `list_files` en `docs/` para ver qué hay
+      2. `read_file` de `docs/casos-de-uso/peluqueria-reservas/raw/01-investigacion.md` y `02-arquitectura.md`
+      3. **ESCRIBE LOS 5 ARCHIVOS UNO TRAS OTRO** con `write_file`:
+         - `write_file` → `docs/README.md`
+         - `write_file` → `docs/ARQUITECTURA.md`
+         - `write_file` → `docs/REGLAS_NEGOCIO.md`
+         - `write_file` → `docs/DESARROLLO.md`
+         - `write_file` → `docs/CHANGELOG.md`
+      4. `list_files` en `docs/` para confirmar que existen los 5 archivos nuevos
+      5. Responder con resumen final
+
+      **REGLAS ESTRICTAS:**
+      - **NO uses `run_command` para crear directorios** (mkdir, New-Item, etc. NO están permitidos). `write_file` crea directorios automáticamente con `create_dirs: true`.
+      - Cada `write_file` debe ser el archivo COMPLETO con contenido real.
+      - NO consideres la tarea completa hasta que los 5 archivos existan y `list_files docs/` los confirme.
+      - `run_command` solo para `ls docs/` (comando `ls` está permitido).
+      - Contenido real, NO placeholders. Usa `01-investigacion.md` y `02-arquitectura.md` como fuente.

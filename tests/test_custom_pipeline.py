@@ -38,7 +38,11 @@ def test_custom_pipeline_builds_chained_tasks():
         pipeline_name="custom_pipeline",
         custom_pipeline=[
             {"agent_id": "custom:analista", "task": "Analiza el tema"},
-            {"agent_id": "custom:redactor", "task": "Redacta el resultado"},
+            {
+                "agent_id": "custom:redactor",
+                "task": "Redacta el resultado",
+                "max_iter": 12,
+            },
         ],
         verbose=False,
     )
@@ -46,12 +50,14 @@ def test_custom_pipeline_builds_chained_tasks():
 
     agents = []
     tasks = []
+    agent_kwargs = []
 
     def fake_agent(agent_id, **kwargs):
         agent = Mock()
         agent.role = f"role-{agent_id}-{len(agents)}"
         agent.id = agent_id
         agents.append(agent)
+        agent_kwargs.append({"agent_id": agent_id, **kwargs})
         return agent
 
     def fake_task(agent, text, context=None):
@@ -86,6 +92,9 @@ def test_custom_pipeline_builds_chained_tasks():
         "custom:analista",
         "custom:redactor",
     ]
+    # Cada paso puede ampliar su presupuesto de iteraciones para tareas con tools
+    # (p. ej. un agente que escribe varios archivos y ejecuta pruebas).
+    assert [item["max_iter"] for item in agent_kwargs] == [5, 12]
 
 
 def test_custom_pipeline_default_is_none():

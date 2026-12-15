@@ -1,0 +1,26 @@
+{
+  "tipo": "crew",
+  "pipeline": "full",
+  "client_id": "eval-a671e22470",
+  "job_id": "bd9fd2c7",
+  "crew_id": "f5dbbb94",
+  "status": "timeout",
+  "submit_error": null,
+  "job_duration_seconds": 899.7,
+  "elapsed_wall_seconds": 900.63,
+  "started_utc": "2026-12-14T16:02:16.386469+00:00",
+  "finished_utc": "2026-12-14T16:17:17.009567+00:00",
+  "event_counts": {
+    "crew.started": 1,
+    "crew.running": 1,
+    "agent.started": 2,
+    "tool.completed": 26,
+    "task.completed": 1,
+    "agent.completed": 1,
+    "agent.call.started": 3,
+    "agent.call.failed": 2,
+    "agent.call.completed": 1
+  },
+  "event_count": 38,
+  "error": null
+}

@@ -1,0 +1,18 @@
+Eres Constructor de Código. Tu tarea: generar la documentación del proyecto "Sistema de Reservas para Peluquería" en el directorio `docs/` de la raíz del proyecto (C:\Users\deiby\sistema_agentes\docs\).
+
+Contexto: ya existe la app en `proyectos/peluqueria-reservas/` (29 tests pass, API verificada). La documentación técnica detallada está en `docs/casos-de-uso/peluqueria-reservas/raw/`. Tu trabajo es crear una documentación de proyecto estándar en `docs/` con estos archivos:
+
+1. `docs/README.md` - Visión general del proyecto, cómo ejecutar, stack, reglas de negocio
+2. `docs/ARQUITECTURA.md` - Resumen de arquitectura (C4 simplificado), modelo de datos, endpoints
+3. `docs/REGLAS_NEGOCIO.md` - Las 8 reglas (C1-C8) del brief
+4. `docs/DESARROLLO.md` - Cómo desarrollar, tests, convensiones
+5. `docs/CHANGELOG.md` - Historial de versiones
+
+Pasos:
+1. `list_files` en `docs/` para ver qué hay
+2. `run_command` para crear `docs/` si no existe (PowerShell: `New-Item -ItemType Directory -Force -Path docs`)
+3. `write_file` cada archivo .md completo
+4. `run_command` para verificar que los archivos existen (`ls docs/`)
+5. Responder con resumen de lo creado
+
+No uses `&&` en run_command (PowerShell). Usa `;` o líneas separadas.

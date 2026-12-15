@@ -137,6 +137,7 @@ class CrewFlow(Flow):
                     model_key=step_model,
                     tools=step_tools,
                     verbose=self.config.verbose,
+                    max_iter=int(step.get("max_iter") or 5),
                     max_rpm=self.config.max_rpm,
                 )
                 task_text = str(step.get("task") or self.config.tema)

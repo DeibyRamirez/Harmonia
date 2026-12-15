@@ -1,0 +1,13 @@
+{
+  "job_id": "bd9fd2c7",
+  "tema": "Sistema web local de reservas para una peluquería. Lee y obedece el brief cerrado en docs/casos-de-uso/peluqueria-reservas/00-brief.md. No amplíes el alcance ni propongas infraestructura fuera de lo indicado. Guarda tu entregable con write_file en la ruta que corresponde a tu rol dentro de docs/casos-de-uso/peluqueria-reservas/raw/.",
+  "pipeline": "full",
+  "priority": 0,
+  "status": "running",
+  "error": null,
+  "created_at": "2026-12-14T16:02:17.257970",
+  "started_at": "2026-12-14T16:02:17.293388",
+  "completed_at": null,
+  "duration_seconds": 899.7,
+  "result": null
+}

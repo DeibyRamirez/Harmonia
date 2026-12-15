@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - Peluquería</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Reserva tu cita</h1>
+            <p class="subtitle">Peluquería — Lunes a sábado, 09:00–17:00</p>
+        </header>
+
+        <div class="grid-two-cols">
+            <!-- Columna izquierda: Formulario -->
+            <section class="col-form">
+                <form id="form-reserva" novalidate>
+                    <div class="field">
+                        <label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="80" autocomplete="name" placeholder="Tu nombre">
+                        <span class="error" id="err-nombre" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="fecha">Fecha <span class="req" aria-hidden="true">*</span></label>
+                        <input type="date" id="fecha" name="fecha" required>
+                        <span class="error" id="err-fecha" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="hora">Hora <span class="req" aria-hidden="true">*</span></label>
+                        <select id="hora" name="hora" required disabled>
+                            <option value="">Primero elige una fecha</option>
+                        </select>
+                        <span class="error" id="err-hora" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="servicio">Servicio (opcional)</label>
+                        <input type="text" id="servicio" name="servicio" maxlength="80" placeholder="Corte, tinte, peinado...">
+                        <span class="error" id="err-servicio" aria-live="polite"></span>
+                    </div>
+
+                    <button type="submit" class="btn" id="btn-reservar">Reservar</button>
+                </form>
+
+                <section id="resultado" class="resultado oculto" aria-live="assertive">
+                    <h2 id="resultado-titulo"></h2>
+                    <p id="resultado-mensaje"></p>
+                    <div id="alternativas" class="alternativas oculto">
+                        <h3>Franjas disponibles sugeridas:</h3>
+                        <ul id="lista-alternativas"></ul>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Columna derecha: Listado de reservas -->
+            <section class="col-listado">
+                <h2>Reservas existentes</h2>
+                <div id="listado-reservas" class="listado-reservas">
+                    <p class="cargando">Cargando...</p>
+                </div>
+                <button type="button" id="btn-actualizar" class="btn-secundario" style="margin-top: 12px;">Actualizar listado</button>
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

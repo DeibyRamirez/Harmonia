@@ -1,0 +1,422 @@
+/* =====================================================================
+   Peluquería Neón — Tema OSCURO con acentos NEÓN (morado, rosa, cian)
+   Glassmorphism, formas redondeadas/orgánicas, glow y transiciones suaves.
+   ===================================================================== */
+
+:root {
+    /* --- Paleta base oscura --- */
+    --bg-0: #07060d;
+    --bg-1: #0d0b18;
+    --bg-2: #140f24;
+
+    /* --- Acentos neón --- */
+    --neon-morado: #a855f7;
+    --neon-morado-soft: #c084fc;
+    --neon-rosa: #ff4fd8;
+    --neon-cian: #22d3ee;
+    --neon-cian-soft: #67e8f9;
+
+    /* --- Texto --- */
+    --texto: #f2eefc;
+    --texto-suave: #b9afd6;
+    --texto-tenue: #8b81a8;
+
+    /* --- Superficies de vidrio --- */
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-2: rgba(255, 255, 255, 0.07);
+    --glass-borde: rgba(168, 85, 247, 0.28);
+    --glass-borde-suave: rgba(255, 255, 255, 0.09);
+
+    /* --- Estados --- */
+    --ok: #34e0a1;
+    --ok-fondo: rgba(52, 224, 161, 0.10);
+    --err: #ff5c8a;
+    --err-fondo: rgba(255, 92, 138, 0.10);
+
+    /* --- Sombras / glow --- */
+    --glow-morado: 0 0 22px rgba(168, 85, 247, 0.45);
+    --glow-rosa: 0 0 22px rgba(255, 79, 216, 0.40);
+    --glow-cian: 0 0 22px rgba(34, 211, 238, 0.38);
+    --sombra-card: 0 24px 60px rgba(0, 0, 0, 0.60), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+
+    /* --- Tipografía --- */
+    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+    /* --- Espaciado --- */
+    --espacio: 16px;
+    --radio: 14px;
+    --radio-sm: 10px;
+}
+
+/* =====================================================================
+   Reset y base
+   ===================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-0);
+    color: var(--texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: calc(var(--espacio) * 1.5);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(168, 85, 247, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255, 79, 216, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(34, 211, 238, 0.05) 0%, transparent 70%);
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--bg-1);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-card);
+    padding: calc(var(--espacio) * 2);
+    border: 1px solid var(--glass-borde);
+}
+
+header {
+    text-align: center;
+    margin-bottom: calc(var(--espacio) * 2);
+    padding-bottom: var(--espacio);
+    border-bottom: 1px solid var(--glass-borde);
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--neon-morado);
+    margin-bottom: 6px;
+    text-shadow: var(--glow-morado);
+}
+
+.subtitle {
+    color: var(--texto-suave);
+    font-size: 1.05rem;
+}
+
+/* =====================================================================
+   Grid de dos columnas
+   ===================================================================== */
+.grid-two-cols {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: calc(var(--espacio) * 2);
+    align-items: start;
+}
+
+.col-form {
+    min-width: 0;
+}
+
+.col-listado {
+    background: var(--bg-0);
+    border-radius: var(--radio);
+    padding: var(--espacio);
+    border: 1px solid var(--glass-borde);
+    height: fit-content;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.col-listado h2 {
+    font-size: 1.15rem;
+    color: var(--neon-morado);
+    margin-bottom: var(--espacio);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--glass-borde);
+}
+
+/* =====================================================================
+   Formulario
+   ===================================================================== */
+.field {
+    margin-bottom: var(--espacio);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.req {
+    color: var(--neon-rosa);
+}
+
+input[type="text"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--glass-borde);
+    border-radius: var(--radio);
+    font-size: 1rem;
+    font-family: inherit;
+    background: var(--bg-2);
+    color: var(--texto);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--neon-morado);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
+
+input[disabled],
+select[disabled] {
+    background: var(--bg-0);
+    color: var(--texto-tenue);
+    cursor: not-allowed;
+}
+
+.error {
+    display: block;
+    color: var(--err);
+    font-size: 0.8rem;
+    margin-top: 4px;
+    min-height: 1.2em;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--neon-morado), var(--neon-rosa));
+    color: #fff;
+    border: none;
+    border-radius: var(--radio);
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-morado), var(--glow-rosa);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secundario {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-2);
+    color: var(--texto);
+    border: 1px solid var(--glass-borde);
+    border-radius: var(--radio);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-secundario:hover:not(:disabled) {
+    background: var(--glass-2);
+    border-color: var(--neon-morado);
+}
+
+/* =====================================================================
+   Resultado / Feedback
+   ===================================================================== */
+.resultado {
+    margin-top: calc(var(--espacio) * 1.5);
+    padding: var(--espacio);
+    border-radius: var(--radio);
+    text-align: center;
+}
+
+.resultado.exito {
+    background: var(--ok-fondo);
+    border: 1px solid var(--ok);
+}
+
+.resultado.error {
+    background: var(--err-fondo);
+    border: 1px solid var(--err);
+}
+
+#resultado-titulo {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.resultado.exito #resultado-titulo {
+    color: var(--ok);
+}
+
+.resultado.error #resultado-titulo {
+    color: var(--err);
+}
+
+#resultado-mensaje {
+    font-size: 0.95rem;
+}
+
+.alternativas {
+    margin-top: var(--espacio);
+    padding-top: var(--espacio);
+    border-top: 1px solid var(--glass-borde);
+    text-align: left;
+}
+
+.alternativas h3 {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--texto-suave);
+}
+
+#lista-alternativas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+#lista-alternativas li {
+    background: var(--bg-0);
+    border: 1px solid var(--glass-borde);
+    border-radius: var(--radio);
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+#lista-alternativas li:hover {
+    border-color: var(--neon-morado);
+    background: var(--bg-2);
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* =====================================================================
+   Listado de reservas (columna derecha)
+   ===================================================================== */
+.col-listado h2 {
+    font-size: 1.15rem;
+    color: var(--neon-morado);
+    margin-bottom: var(--espacio);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--glass-borde);
+}
+
+.listado-reservas {
+    list-style: none;
+}
+
+.listado-reservas li {
+    background: var(--bg-0);
+    border: 1px solid var(--glass-borde);
+    border-radius: var(--radio);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.listado-reservas li:hover {
+    border-color: var(--neon-morado);
+    box-shadow: var(--sombra-card);
+}
+
+.reserva-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.reserva-fecha-hora {
+    font-weight: 600;
+    color: var(--neon-cian);
+    white-space: nowrap;
+}
+
+.reserva-nombre {
+    color: var(--texto);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.reserva-servicio {
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+}
+
+.cargando {
+    text-align: center;
+    color: var(--texto-tenue);
+    padding: var(--espacio);
+}
+
+.btn-secundario {
+    width: 100%;
+    padding: 10px;
+    background: #5c4e8a;
+    color: #fff;
+    border: none;
+    border-radius: var(--radio);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-secundario:hover:not(:disabled) {
+    background: #4a3d7a;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+@media (max-width: 900px) {
+    .grid-two-cols {
+        grid-template-columns: 1fr;
+    }
+    .col-listado {
+        max-height: none;
+    }
+    .container {
+        padding: var(--espacio);
+        border-radius: 0;
+        min-height: 100vh;
+    }
+    body {
+        padding: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .container {
+        padding: var(--espacio);
+    }
+    body {
+        padding: 0;
+    }
+}

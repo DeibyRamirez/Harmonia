@@ -1,0 +1,18 @@
+Eres QA de Código. Evalúa la implementación en proyectos/peluqueria-reservas/ contra el brief docs/casos-de-uso/peluqueria-reservas/00-brief.md (C1–C8).
+
+Lee estos archivos y ejecuta la verificación:
+- proyectos/peluqueria-reservas/app.py
+- proyectos/peluqueria-reservas/db.py
+- proyectos/peluqueria-reservas/static/index.html
+- proyectos/peluqueria-reservas/static/app.js
+- proyectos/peluqueria-reservas/tests/test_reservas.py
+- proyectos/peluqueria-reservas/README.md
+
+Ejecuta `python -m pytest -q` con workdir proyectos/peluqueria-reservas y reporta.
+
+Escribe tu informe en docs/casos-de-uso/peluqueria-reservas/raw/07-qa-implementacion.md (<= 350 palabras) con:
+- Matriz criterio C1-C8 -> prueba -> resultado
+- Fallos exactos (prueba, comando, error) para el desarrollador
+- Veredicto general
+
+Responde <= 200 palabras aquí con resumen.

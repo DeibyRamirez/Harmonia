@@ -1,0 +1,162 @@
+[
+  {
+    "type": "event",
+    "topic": "crew.started",
+    "payload": {
+      "crew_id": "67f3d801",
+      "tema": "Sistema web local de reservas para una peluquería. Lee y obedece el brief cerrado en docs/casos-de-uso/peluqueria-reservas/00-brief.md. No amplíes el alcance ni propongas infraestructura fuera de lo indicado. Guarda tu entregable con write_file en la ruta que corresponde a tu rol dentro de docs/casos-de-uso/peluqueria-reservas/raw/.",
+      "pipeline": "custom_pipeline",
+      "custom_agent_id": null
+    },
+    "event_id": "32a67bdd",
+    "timestamp": "2026-12-14T19:44:00.429767",
+    "source": null,
+    "correlation_id": "67f3d801",
+    "_recv_monotonic": 272069.5956131,
+    "_recv_utc": "2026-12-14T19:44:00.429767+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.running",
+    "payload": {
+      "crew_id": "67f3d801"
+    },
+    "event_id": "c06ed09d",
+    "timestamp": "2026-12-14T19:44:00.439280",
+    "source": null,
+    "correlation_id": "67f3d801",
+    "_recv_monotonic": 272069.6101449,
+    "_recv_utc": "2026-12-14T19:44:00.439280+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.started",
+    "payload": {
+      "agent": "Ingeniero de Software Constructor"
+    },
+    "event_id": "a5e63f8f",
+    "timestamp": "2026-12-14T19:44:00.439280",
+    "source": null,
+    "correlation_id": "67f3d801",
+    "_recv_monotonic": 272069.6104625,
+    "_recv_utc": "2026-12-14T19:44:00.439280+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 11
+    },
+    "event_id": "0f2c339d",
+    "timestamp": "2026-12-14T19:44:02.325777",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272071.4966074,
+    "_recv_utc": "2026-12-14T19:44:02.325777+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 7
+    },
+    "event_id": "aa66f2b6",
+    "timestamp": "2026-12-14T19:44:03.666680",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272072.830405,
+    "_recv_utc": "2026-12-14T19:44:03.668335+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "39026e8c",
+    "timestamp": "2026-12-14T19:44:04.959866",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272074.1317411,
+    "_recv_utc": "2026-12-14T19:44:04.959866+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "5c51b04e",
+    "timestamp": "2026-12-14T19:44:06.788661",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272075.9555788,
+    "_recv_utc": "2026-12-14T19:44:06.797251+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "39c707c4",
+    "timestamp": "2026-12-14T19:44:15.480065",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 272084.644352,
+    "_recv_utc": "2026-12-14T19:44:15.480065+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "task.completed",
+    "payload": {
+      "task": "Eres Constructor de Código. Tu tarea: generar la documentación del proyecto \"Sis",
+      "agent": "Ingeniero de Software Constructor"
+    },
+    "event_id": "63380b93",
+    "timestamp": "2026-12-14T19:44:52.408532",
+    "source": null,
+    "correlation_id": "67f3d801",
+    "_recv_monotonic": 272121.5701868,
+    "_recv_utc": "2026-12-14T19:44:52.410123+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.completed",
+    "payload": {
+      "agent": "Ingeniero de Software Constructor",
+      "task": "Eres Constructor de Código. Tu tarea: generar la documentación del proyecto \"Sis"
+    },
+    "event_id": "8470a177",
+    "timestamp": "2026-12-14T19:44:52.410123",
+    "source": null,
+    "correlation_id": "67f3d801",
+    "_recv_monotonic": 272121.5703667,
+    "_recv_utc": "2026-12-14T19:44:52.410123+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.completed",
+    "payload": {
+      "crew_id": "67f3d801",
+      "result_preview": "# Documentación estándar creada en `docs/`\n\n**Estado de ejecución real:**\n- `list_files docs/` → confirmado que ya existían `agents.md`, `api.md`, `architecture.md`, `testing.md`, `ui.md`, etc. **Ning",
+      "duration_seconds": 52.043067
+    },
+    "event_id": "115d838c",
+    "timestamp": "2026-12-14T19:44:52.482271",
+    "source": null,
+    "correlation_id": "67f3d801",
+    "_recv_monotonic": 272121.647835,
+    "_recv_utc": "2026-12-14T19:44:52.482271+00:00"
+  }
+]

@@ -1,0 +1,581 @@
+[
+  {
+    "type": "event",
+    "topic": "crew.started",
+    "payload": {
+      "crew_id": "f5dbbb94",
+      "tema": "Sistema web local de reservas para una peluquería. Lee y obedece el brief cerrado en docs/casos-de-uso/peluqueria-reservas/00-brief.md. No amplíes el alcance ni propongas infraestructura fuera de lo indicado. Guarda tu entregable con write_file en la ruta que corresponde a tu rol dentro de docs/casos-de-uso/peluqueria-reservas/raw/.",
+      "pipeline": "full",
+      "custom_agent_id": null
+    },
+    "event_id": "1ec83093",
+    "timestamp": "2026-12-14T16:02:17.327830",
+    "source": null,
+    "correlation_id": "f5dbbb94",
+    "_recv_monotonic": 258766.4486663,
+    "_recv_utc": "2026-12-14T16:02:17.327830+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.running",
+    "payload": {
+      "crew_id": "f5dbbb94"
+    },
+    "event_id": "5c11b39a",
+    "timestamp": "2026-12-14T16:02:17.369740",
+    "source": null,
+    "correlation_id": "f5dbbb94",
+    "_recv_monotonic": 258766.4946749,
+    "_recv_utc": "2026-12-14T16:02:17.369740+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.started",
+    "payload": {
+      "agent": "Investigador Técnico Senior"
+    },
+    "event_id": "c75b4a45",
+    "timestamp": "2026-12-14T16:02:17.369740",
+    "source": null,
+    "correlation_id": "f5dbbb94",
+    "_recv_monotonic": 258766.4952981,
+    "_recv_utc": "2026-12-14T16:02:17.369740+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "6ed70cdc",
+    "timestamp": "2026-12-14T16:02:20.616401",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 258769.7510774,
+    "_recv_utc": "2026-12-14T16:02:20.634055+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 7
+    },
+    "event_id": "90ea7b57",
+    "timestamp": "2026-12-14T16:02:23.938460",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 258773.0735597,
+    "_recv_utc": "2026-12-14T16:02:23.956330+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 4
+    },
+    "event_id": "68ad2a68",
+    "timestamp": "2026-12-14T16:02:35.391789",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 258784.5202739,
+    "_recv_utc": "2026-12-14T16:02:35.403380+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 4
+    },
+    "event_id": "c5aa1e28",
+    "timestamp": "2026-12-14T16:02:37.392025",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 258786.519272,
+    "_recv_utc": "2026-12-14T16:02:37.403267+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "0c6c5b4a",
+    "timestamp": "2026-12-14T16:02:40.800656",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 258789.9432666,
+    "_recv_utc": "2026-12-14T16:02:40.817248+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "1653e305",
+    "timestamp": "2026-12-14T16:04:08.370342",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 258877.4949895,
+    "_recv_utc": "2026-12-14T16:04:08.378310+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "task.completed",
+    "payload": {
+      "task": "Analiza los requisitos, riesgos y componentes clave de: Sistema web local de res",
+      "agent": "Investigador Técnico Senior"
+    },
+    "event_id": "2b41f2b7",
+    "timestamp": "2026-12-14T16:05:33.897174",
+    "source": null,
+    "correlation_id": "f5dbbb94",
+    "_recv_monotonic": 258963.0153312,
+    "_recv_utc": "2026-12-14T16:05:33.899201+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.completed",
+    "payload": {
+      "agent": "Investigador Técnico Senior",
+      "task": "Analiza los requisitos, riesgos y componentes clave de: Sistema web local de res"
+    },
+    "event_id": "0e9da3d2",
+    "timestamp": "2026-12-14T16:05:33.897174",
+    "source": null,
+    "correlation_id": "f5dbbb94",
+    "_recv_monotonic": 258963.0488434,
+    "_recv_utc": "2026-12-14T16:05:33.932875+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.started",
+    "payload": {
+      "agent": "Software Architect"
+    },
+    "event_id": "61382d91",
+    "timestamp": "2026-12-14T16:05:33.897174",
+    "source": null,
+    "correlation_id": "f5dbbb94",
+    "_recv_monotonic": 258963.0504855,
+    "_recv_utc": "2026-12-14T16:05:33.934900+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 3
+    },
+    "event_id": "2eb64ccb",
+    "timestamp": "2026-12-14T16:05:40.299858",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 258969.4259099,
+    "_recv_utc": "2026-12-14T16:05:40.310164+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 11
+    },
+    "event_id": "5b84757e",
+    "timestamp": "2026-12-14T16:05:48.375354",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 258977.5045622,
+    "_recv_utc": "2026-12-14T16:05:48.389186+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 3
+    },
+    "event_id": "8cda22ca",
+    "timestamp": "2026-12-14T16:06:32.185897",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259021.306058,
+    "_recv_utc": "2026-12-14T16:06:32.190466+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "ca161b64",
+    "timestamp": "2026-12-14T16:07:11.365322",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259060.494265,
+    "_recv_utc": "2026-12-14T16:07:11.376930+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 5
+    },
+    "event_id": "fb9e6397",
+    "timestamp": "2026-12-14T16:07:44.085047",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259093.2037019,
+    "_recv_utc": "2026-12-14T16:07:44.087780+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "bb550cc3",
+    "timestamp": "2026-12-14T16:08:12.848582",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259121.9711754,
+    "_recv_utc": "2026-12-14T16:08:12.855977+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "b6aee35e",
+    "timestamp": "2026-12-14T16:08:39.950617",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259149.0749471,
+    "_recv_utc": "2026-12-14T16:08:39.958432+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "e4f644d7",
+    "timestamp": "2026-12-14T16:10:07.051274",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259236.1759003,
+    "_recv_utc": "2026-12-14T16:10:07.060444+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 10
+    },
+    "event_id": "18ca591e",
+    "timestamp": "2026-12-14T16:10:39.728055",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259268.8524975,
+    "_recv_utc": "2026-12-14T16:10:39.728055+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.call.started",
+    "payload": {
+      "call_id": "call-fa8b7a22",
+      "from": "custom:gestor-reservas",
+      "from_name": "Gestor del Proyecto Reservas",
+      "to": "custom:desarrollador",
+      "to_name": "Desarrollador de Software"
+    },
+    "event_id": "56ec5c35",
+    "timestamp": "2026-12-14T16:10:51.751829",
+    "source": null,
+    "correlation_id": "call-fa8b7a22",
+    "_recv_monotonic": 259280.8687735,
+    "_recv_utc": "2026-12-14T16:10:51.751829+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "b5b6ea1d",
+    "timestamp": "2026-12-14T16:11:05.962531",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259295.0905662,
+    "_recv_utc": "2026-12-14T16:11:05.962531+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.call.failed",
+    "payload": {
+      "call_id": "call-fa8b7a22",
+      "from": "custom:gestor-reservas",
+      "from_name": "Gestor del Proyecto Reservas",
+      "to": "custom:desarrollador",
+      "to_name": "Desarrollador de Software",
+      "error": "El modelo no devolvió texto porque agotó max_tokens razonando (finish_reason=length). Selecciona 'Detallada' (4096 tokens) en el chat o usa un modelo no razonador."
+    },
+    "event_id": "1a9835a8",
+    "timestamp": "2026-12-14T16:11:29.720510",
+    "source": null,
+    "correlation_id": "call-fa8b7a22",
+    "_recv_monotonic": 259318.8437739,
+    "_recv_utc": "2026-12-14T16:11:29.720510+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 3
+    },
+    "event_id": "5cb4d541",
+    "timestamp": "2026-12-14T16:11:45.639024",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259334.7631486,
+    "_recv_utc": "2026-12-14T16:11:45.639024+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.call.started",
+    "payload": {
+      "call_id": "call-9ebb5b31",
+      "from": "custom:gestor-reservas",
+      "from_name": "Gestor del Proyecto Reservas",
+      "to": "custom:desarrollador",
+      "to_name": "Desarrollador de Software"
+    },
+    "event_id": "95974f33",
+    "timestamp": "2026-12-14T16:11:50.403643",
+    "source": null,
+    "correlation_id": "call-9ebb5b31",
+    "_recv_monotonic": 259339.5285651,
+    "_recv_utc": "2026-12-14T16:11:50.403643+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.call.failed",
+    "payload": {
+      "call_id": "call-9ebb5b31",
+      "from": "custom:gestor-reservas",
+      "from_name": "Gestor del Proyecto Reservas",
+      "to": "custom:desarrollador",
+      "to_name": "Desarrollador de Software",
+      "error": "El modelo no devolvió texto porque agotó max_tokens razonando (finish_reason=length). Selecciona 'Detallada' (4096 tokens) en el chat o usa un modelo no razonador."
+    },
+    "event_id": "d7c8d38b",
+    "timestamp": "2026-12-14T16:12:16.232183",
+    "source": null,
+    "correlation_id": "call-9ebb5b31",
+    "_recv_monotonic": 259365.3505861,
+    "_recv_utc": "2026-12-14T16:12:16.232183+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 16
+    },
+    "event_id": "cfc2c3a4",
+    "timestamp": "2026-12-14T16:12:19.978215",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259369.0960518,
+    "_recv_utc": "2026-12-14T16:12:19.978215+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "2806a114",
+    "timestamp": "2026-12-14T16:12:41.857483",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259390.9782023,
+    "_recv_utc": "2026-12-14T16:12:41.862901+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.call.started",
+    "payload": {
+      "call_id": "call-40021c62",
+      "from": "custom:gestor-reservas",
+      "from_name": "Gestor del Proyecto Reservas",
+      "to": "custom:desarrollador",
+      "to_name": "Desarrollador de Software"
+    },
+    "event_id": "a899874b",
+    "timestamp": "2026-12-14T16:12:49.891768",
+    "source": null,
+    "correlation_id": "call-40021c62",
+    "_recv_monotonic": 259399.0127066,
+    "_recv_utc": "2026-12-14T16:12:49.891768+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 36
+    },
+    "event_id": "5f0c0b2a",
+    "timestamp": "2026-12-14T16:13:45.350324",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259454.4684524,
+    "_recv_utc": "2026-12-14T16:13:45.352097+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 4
+    },
+    "event_id": "bc5dc4c9",
+    "timestamp": "2026-12-14T16:14:04.868077",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259473.9859945,
+    "_recv_utc": "2026-12-14T16:14:04.870592+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 6
+    },
+    "event_id": "13f6dcbb",
+    "timestamp": "2026-12-14T16:14:25.914054",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259495.0317504,
+    "_recv_utc": "2026-12-14T16:14:25.916072+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 4
+    },
+    "event_id": "ade47816",
+    "timestamp": "2026-12-14T16:14:46.987661",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259516.1039447,
+    "_recv_utc": "2026-12-14T16:14:46.988691+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 6
+    },
+    "event_id": "1e9a0a98",
+    "timestamp": "2026-12-14T16:15:07.461217",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259536.5795567,
+    "_recv_utc": "2026-12-14T16:15:07.463234+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 3
+    },
+    "event_id": "1a1d354f",
+    "timestamp": "2026-12-14T16:15:34.431162",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259563.5491904,
+    "_recv_utc": "2026-12-14T16:15:34.433721+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "write_file",
+      "status": "success",
+      "duration_ms": 4
+    },
+    "event_id": "a5a2bc92",
+    "timestamp": "2026-12-14T16:15:55.945132",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 259585.0616108,
+    "_recv_utc": "2026-12-14T16:15:55.946149+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.call.completed",
+    "payload": {
+      "call_id": "call-40021c62",
+      "from": "custom:gestor-reservas",
+      "from_name": "Gestor del Proyecto Reservas",
+      "to": "custom:desarrollador",
+      "to_name": "Desarrollador de Software",
+      "reply_chars": 1206,
+      "duration_seconds": 226.0
+    },
+    "event_id": "1ad2dd49",
+    "timestamp": "2026-12-14T16:16:35.977971",
+    "source": null,
+    "correlation_id": "call-40021c62",
+    "_recv_monotonic": 259625.1018083,
+    "_recv_utc": "2026-12-14T16:16:35.977971+00:00"
+  }
+]

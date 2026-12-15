@@ -1,0 +1,22 @@
+{
+  "tipo": "crew",
+  "pipeline": "custom_pipeline",
+  "client_id": "eval-7fedc4ca5f",
+  "job_id": "0c759613",
+  "crew_id": "d3f761b8",
+  "status": "failed",
+  "submit_error": null,
+  "job_duration_seconds": 336.0,
+  "elapsed_wall_seconds": 336.66,
+  "started_utc": "2026-12-14T17:12:19.294847+00:00",
+  "finished_utc": "2026-12-14T17:17:55.960208+00:00",
+  "event_counts": {
+    "crew.started": 1,
+    "crew.running": 1,
+    "agent.started": 1,
+    "tool.completed": 9,
+    "crew.failed": 1
+  },
+  "event_count": 13,
+  "error": "Error ejecutando crew: Invalid response from LLM call - None or empty."
+}

@@ -1,0 +1,22 @@
+{
+  "agent_models": {
+    "investigador": "reasoning",
+    "arquitecto": "reasoning",
+    "redactor": "reasoning",
+    "planificador": "reasoning",
+    "tester": "reasoning",
+    "revisor_codigo": "reasoning"
+  },
+  "agent_tools": {
+    "investigador": ["read_file", "list_files", "write_file"],
+    "arquitecto": ["read_file", "list_files", "write_file"],
+    "redactor": ["read_file", "list_files", "write_file"],
+    "planificador": ["read_file", "list_files", "write_file"],
+    "tester": ["read_file", "list_files", "write_file"],
+    "revisor_codigo": ["read_file", "list_files", "write_file"]
+  },
+  "use_mcp": false,
+  "verbose": false,
+  "memory_enabled": false,
+  "cache_enabled": false
+}

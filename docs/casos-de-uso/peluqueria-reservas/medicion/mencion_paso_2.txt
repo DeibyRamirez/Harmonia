@@ -1,0 +1,5 @@
+Transfiere al desarrollador el memorando del contexto anterior y pídele que responda SOLO con este formato, sin escribir archivos ni usar herramientas:
+1) Las reglas de reserva que recuerda (lista breve).
+2) Hora de cierre y hora de la última cita.
+3) El canario exacto que aparezca en el contexto; si no aparece, escribe literalmente NO DISPONIBLE.
+No amplíes el alcance ni expliques el mecanismo de la llamada.

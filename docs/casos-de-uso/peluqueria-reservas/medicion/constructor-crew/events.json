@@ -1,0 +1,243 @@
+[
+  {
+    "type": "event",
+    "topic": "crew.started",
+    "payload": {
+      "crew_id": "70ebb45d",
+      "tema": "Sistema web local de reservas para una peluquería. Lee y obedece el brief cerrado en docs/casos-de-uso/peluqueria-reservas/00-brief.md. No amplíes el alcance ni propongas infraestructura fuera de lo indicado. Guarda tu entregable con write_file en la ruta que corresponde a tu rol dentro de docs/casos-de-uso/peluqueria-reservas/raw/.",
+      "pipeline": "custom_pipeline",
+      "custom_agent_id": null
+    },
+    "event_id": "18e5afe8",
+    "timestamp": "2026-12-14T19:40:31.723279",
+    "source": null,
+    "correlation_id": "70ebb45d",
+    "_recv_monotonic": 271860.8910825,
+    "_recv_utc": "2026-12-14T19:40:31.723279+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.running",
+    "payload": {
+      "crew_id": "70ebb45d"
+    },
+    "event_id": "f497baae",
+    "timestamp": "2026-12-14T19:40:31.754324",
+    "source": null,
+    "correlation_id": "70ebb45d",
+    "_recv_monotonic": 271860.9183966,
+    "_recv_utc": "2026-12-14T19:40:31.757420+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.started",
+    "payload": {
+      "agent": "Ingeniero de Software Constructor"
+    },
+    "event_id": "f2bf360f",
+    "timestamp": "2026-12-14T19:40:31.757420",
+    "source": null,
+    "correlation_id": "70ebb45d",
+    "_recv_monotonic": 271860.9191971,
+    "_recv_utc": "2026-12-14T19:40:31.757420+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "list_files",
+      "status": "success",
+      "duration_ms": 16
+    },
+    "event_id": "c0eca62c",
+    "timestamp": "2026-12-14T19:40:33.229461",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271862.4014401,
+    "_recv_utc": "2026-12-14T19:40:33.241461+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 11
+    },
+    "event_id": "0a402d1a",
+    "timestamp": "2026-12-14T19:40:34.400230",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271863.5660892,
+    "_recv_utc": "2026-12-14T19:40:34.406444+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 0
+    },
+    "event_id": "898c1710",
+    "timestamp": "2026-12-14T19:40:35.570766",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271864.7454111,
+    "_recv_utc": "2026-12-14T19:40:35.586529+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.error",
+    "payload": {
+      "tool": "run_command",
+      "status": "error",
+      "error": "Comando no permitido: New-Item | Details: {'allowed': ['ls', 'cat', 'head', 'tail', 'grep', 'find', 'wc', 'git', 'python', 'pip', 'npm', 'docker', 'kubectl', 'pytest', 'ruff', 'mypy', 'black', 'isort']}",
+      "duration_ms": 9
+    },
+    "event_id": "e9debd4f",
+    "timestamp": "2026-12-14T19:40:37.357221",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271866.5214733,
+    "_recv_utc": "2026-12-14T19:40:37.359808+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.error",
+    "payload": {
+      "tool": "run_command",
+      "status": "error",
+      "error": "Comando no permitido: New-Item | Details: {'allowed': ['ls', 'cat', 'head', 'tail', 'grep', 'find', 'wc', 'git', 'python', 'pip', 'npm', 'docker', 'kubectl', 'pytest', 'ruff', 'mypy', 'black', 'isort']}",
+      "duration_ms": 0
+    },
+    "event_id": "7cef09fe",
+    "timestamp": "2026-12-14T19:40:37.359808",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271866.5256377,
+    "_recv_utc": "2026-12-14T19:40:37.367098+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.error",
+    "payload": {
+      "tool": "run_command",
+      "status": "error",
+      "error": "Comando no permitido: New-Item | Details: {'allowed': ['ls', 'cat', 'head', 'tail', 'grep', 'find', 'wc', 'git', 'python', 'pip', 'npm', 'docker', 'kubectl', 'pytest', 'ruff', 'mypy', 'black', 'isort']}",
+      "duration_ms": 7
+    },
+    "event_id": "7161e991",
+    "timestamp": "2026-12-14T19:40:37.367098",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271866.5287764,
+    "_recv_utc": "2026-12-14T19:40:37.367098+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.error",
+    "payload": {
+      "tool": "run_command",
+      "status": "error",
+      "error": "Comando no permitido: New-Item | Details: {'allowed': ['ls', 'cat', 'head', 'tail', 'grep', 'find', 'wc', 'git', 'python', 'pip', 'npm', 'docker', 'kubectl', 'pytest', 'ruff', 'mypy', 'black', 'isort']}",
+      "duration_ms": 0
+    },
+    "event_id": "afcacc9f",
+    "timestamp": "2026-12-14T19:40:37.367098",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271866.5328396,
+    "_recv_utc": "2026-12-14T19:40:37.374509+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.error",
+    "payload": {
+      "tool": "run_command",
+      "status": "error",
+      "error": "Comando no permitido: New-Item | Details: {'allowed': ['ls', 'cat', 'head', 'tail', 'grep', 'find', 'wc', 'git', 'python', 'pip', 'npm', 'docker', 'kubectl', 'pytest', 'ruff', 'mypy', 'black', 'isort']}",
+      "duration_ms": 2
+    },
+    "event_id": "87189814",
+    "timestamp": "2026-12-14T19:40:37.374509",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271866.5359836,
+    "_recv_utc": "2026-12-14T19:40:37.376520+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.error",
+    "payload": {
+      "tool": "run_command",
+      "status": "error",
+      "error": "Comando no permitido: New-Item | Details: {'allowed': ['ls', 'cat', 'head', 'tail', 'grep', 'find', 'wc', 'git', 'python', 'pip', 'npm', 'docker', 'kubectl', 'pytest', 'ruff', 'mypy', 'black', 'isort']}",
+      "duration_ms": 2
+    },
+    "event_id": "44f452cb",
+    "timestamp": "2026-12-14T19:40:37.376520",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271866.5448746,
+    "_recv_utc": "2026-12-14T19:40:37.384582+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "tool.completed",
+    "payload": {
+      "tool": "read_file",
+      "status": "success",
+      "duration_ms": 5
+    },
+    "event_id": "b83f4232",
+    "timestamp": "2026-12-14T19:40:38.906399",
+    "source": null,
+    "correlation_id": null,
+    "_recv_monotonic": 271868.0728241,
+    "_recv_utc": "2026-12-14T19:40:38.912579+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "task.completed",
+    "payload": {
+      "task": "Eres Constructor de Código. Tu tarea: generar la documentación del proyecto \"Sis",
+      "agent": "Ingeniero de Software Constructor"
+    },
+    "event_id": "e2231cf9",
+    "timestamp": "2026-12-14T19:41:20.834165",
+    "source": null,
+    "correlation_id": "70ebb45d",
+    "_recv_monotonic": 271910.0031858,
+    "_recv_utc": "2026-12-14T19:41:20.844240+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "agent.completed",
+    "payload": {
+      "agent": "Ingeniero de Software Constructor",
+      "task": "Eres Constructor de Código. Tu tarea: generar la documentación del proyecto \"Sis"
+    },
+    "event_id": "94856b26",
+    "timestamp": "2026-12-14T19:41:20.839119",
+    "source": null,
+    "correlation_id": "70ebb45d",
+    "_recv_monotonic": 271910.0032478,
+    "_recv_utc": "2026-12-14T19:41:20.844240+00:00"
+  },
+  {
+    "type": "event",
+    "topic": "crew.completed",
+    "payload": {
+      "crew_id": "70ebb45d",
+      "result_preview": "---\n\n## Resultado: documentación estándar creada en `docs/`\n\nArchivos previstos (5, contenido completo abajo). Nota de ejecución: `list_files docs/` confirmó que `docs/` **ya existía** (contenía `agen",
+      "duration_seconds": 49.16882
+    },
+    "event_id": "a177136b",
+    "timestamp": "2026-12-14T19:41:20.903480",
+    "source": null,
+    "correlation_id": "70ebb45d",
+    "_recv_monotonic": 271910.0641107,
+    "_recv_utc": "2026-12-14T19:41:20.905787+00:00"
+  }
+]

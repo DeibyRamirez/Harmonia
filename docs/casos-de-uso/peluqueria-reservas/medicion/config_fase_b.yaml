@@ -1,0 +1,159 @@
+verbose: false
+memory_enabled: false
+cache_enabled: false
+custom_pipeline:
+  - agent_id: "custom:desarrollador"
+    model: "opencode:kimi-k3"
+    tools: ["read_file", "list_files", "write_file", "run_command"]
+    max_iter: 12
+    task: |
+      Implementa la aplicación web completa de reservas para peluquería en
+      proyectos/peluqueria-reservas/ siguiendo el brief cerrado
+      docs/casos-de-uso/peluqueria-reservas/00-brief.md y los documentos aprobados
+      docs/casos-de-uso/peluqueria-reservas/raw/02-arquitectura.md y
+      docs/casos-de-uso/peluqueria-reservas/raw/03-propuesta.md.
+      Si hay conflicto entre documentos, prevalece 00-brief.md.
+
+      Antes de escribir, lee 00-brief.md y 02-arquitectura.md (y 03-propuesta.md si
+      lo necesitas). No propongas un diseño alternativo ni amplíes el alcance.
+
+      Archivos que debes crear (completos, sin TODO ni fragmentos):
+      - proyectos/peluqueria-reservas/db.py
+      - proyectos/peluqueria-reservas/app.py
+      - proyectos/peluqueria-reservas/static/index.html
+      - proyectos/peluqueria-reservas/static/styles.css
+      - proyectos/peluqueria-reservas/static/app.js
+      - proyectos/peluqueria-reservas/requirements.txt
+      - proyectos/peluqueria-reservas/README.md
+      No crees tests; el agente QA los escribe justo después.
+
+      Requisitos mínimos que tu código debe cumplir:
+      - Tabla reservaciones (id, nombre, fecha, hora, servicio, creada_en) con
+        UNIQUE(fecha, hora). Ruta de BD desde la variable de entorno RESERVAS_DB;
+        por defecto data/reservas.db dentro de proyectos/peluqueria-reservas/
+        (resuelta respecto a db.py). Crea carpeta y tabla al iniciar. Usa sqlite3
+        estándar y SQL siempre parametrizado con placeholders ?.
+      - Inserción atómica (INSERT ... ON CONFLICT(fecha, hora) DO NOTHING y revisar
+        rowcount, o capturar sqlite3.IntegrityError). Si la franja está ocupada:
+        409 con mensaje claro en español indicando que no hay disponibilidad y que
+        debe elegir otro día u hora, más hasta 3 alternativas disponibles (misma
+        hora en días abiertos siguientes, dentro de los próximos 14 días, sin
+        domingos ni fechas pasadas). Si está libre: 201 con la reserva creada.
+      - Reglas: lunes a sábado, franjas 09:00, 10:00, ..., 17:00; domingo cerrado;
+        fecha ISO YYYY-MM-DD no pasada (fecha local del servidor); nombre 2-80
+        caracteres tras trim; servicio opcional de hasta 80 caracteres tras trim
+        (cadena vacía si falta); hora estricta HH:MM de la lista de franjas.
+      - Endpoints:
+        GET / -> static/index.html.
+        GET /health -> 200 {{"status":"ok"}}.
+        GET /api/disponibilidad?fecha=YYYY-MM-DD -> 200 {{"fecha":"...","abierto":true,
+          "horarios":[{{"hora":"09:00","disponible":true}}, ...]}} o 422 con detail claro.
+        POST /api/reservas -> 201 {{"mensaje":"Reserva confirmada","reserva":{{...}}}};
+          409 con {{"detail":"...", "alternativas":[{{"fecha":"...","hora":"..."}}, ...]}};
+          422 con detail comprensible en español para datos inválidos.
+      - app.py: FastAPI, sirve static/ y GET /, lee RESERVAS_DB en tiempo de
+        ejecución (no solo al importar) para que QA pueda usar bases temporales;
+        inicializa la BD al arrancar (lifespan/startup); si se ejecuta como script
+        principal, arranca uvicorn en 127.0.0.1:8010.
+      - Frontend en español, sin frameworks ni CDN: formulario con nombre, fecha
+        (min=hoy), servicio opcional, selector de hora poblado con
+        /api/disponibilidad al cambiar la fecha (deshabilita franjas ocupadas),
+        botón reservar, panel de resultado (verde éxito / rojo error) y lista de
+        alternativas. Inserta texto del usuario solo con textContent/createElement;
+        nunca uses innerHTML con datos del usuario.
+      - README: cómo ejecutar (python -m uvicorn app:app --host 127.0.0.1 --port 8010
+        desde proyectos/peluqueria-reservas), cómo probar, endpoints, decisión de
+        usar fecha+hora y variable RESERVAS_DB.
+      - Sin dependencias nuevas ni componentes prohibidos. Mantén cada archivo
+        compacto (idealmente <= 200 líneas) y claro.
+
+      Al terminar, verifica con run_command `python -m py_compile app.py db.py` usando
+      workdir proyectos/peluqueria-reservas y corrige cualquier error. Responde con
+      el resumen breve de tu perfil (<= 250 palabras).
+
+  - agent_id: "custom:qa-codigo"
+    model: "opencode:kimi-k3"
+    tools: ["read_file", "list_files", "write_file", "run_command"]
+    max_iter: 10
+    task: |
+      Verifica la implementación de proyectos/peluqueria-reservas/ contra el brief
+      docs/casos-de-uso/peluqueria-reservas/00-brief.md (criterios C1-C8) y el
+      contrato de la tarea anterior.
+
+      Lee el brief, app.py, db.py, static/ y las pruebas existentes (probablemente
+      aún no hay tests). Escribe pruebas automatizadas completas en
+      proyectos/peluqueria-reservas/tests/ (por ejemplo test_reservas.py y
+      test_concurrencia.py) que cubran como mínimo:
+      - Formulario/HTML servido en / y /health.
+      - POST /api/reservas válido -> 201 y fila persistida en SQLite.
+      - Misma fecha y hora repetida -> 409, sin segunda fila, con detail en español
+        que pida elegir otro día u hora y entre 1 y 3 alternativas disponibles
+        coherentes (no domingos, no pasadas, no ocupadas).
+      - Misma fecha con otra hora -> 201; misma hora otro día abierto -> 201.
+      - Rechazos 422: fecha pasada, fecha inválida, domingo, hora fuera de las
+        franjas (08:00, 18:00, 17:30), formato inválido, nombre vacío/corto/largo,
+        servicio demasiado largo.
+      - GET /api/disponibilidad: 200 con 9 franjas y disponible correcto; 422 para
+        fecha inválida/pasada/domingo.
+      - Seguridad: intento de inyección SQL en nombre/servicio/fecha no altera la
+        tabla ni permite crear reservas inválidas; texto del usuario se conserva
+        literal en la respuesta.
+      - Concurrencia: al menos 8 solicitudes simultáneas a la misma fecha y hora
+        dejan exactamente una respuesta 201, el resto 409 y una sola fila en la BD.
+      - Aislamiento: cada prueba usa una base SQLite temporal mediante RESERVAS_DB
+        y restaura el entorno; no debe usar ni ensuciar la BD real.
+
+      Si la app no importa o falla, escribe igualmente las pruebas según el brief y
+      reporta el fallo exacto; no modifiques app.py, db.py, static/ ni README.
+      Corrige solo errores atribuibles a las pruebas. Ejecuta `python -m pytest -q`
+      con run_command y workdir proyectos/peluqueria-reservas (un comando por llamada).
+      Escribe tu informe en
+      docs/casos-de-uso/peluqueria-reservas/raw/07-qa-implementacion.md
+      (<= 350 palabras) con la matriz criterio -> prueba -> resultado y los fallos
+      exactos (prueba, comando, error) para el desarrollador. Responde <= 200 palabras.
+
+  - agent_id: "custom:desarrollador"
+    model: "opencode:kimi-k3"
+    tools: ["read_file", "list_files", "write_file", "run_command"]
+    max_iter: 10
+    task: |
+      Recibes el informe de QA en
+      docs/casos-de-uso/peluqueria-reservas/raw/07-qa-implementacion.md y las pruebas
+      en proyectos/peluqueria-reservas/tests/. Ejecuta `python -m pytest -q` con
+      workdir proyectos/peluqueria-reservas y corrige en app.py, db.py, static/ (y
+      README si aplica) todos los defectos reales que impidan cumplir el brief
+      docs/casos-de-uso/peluqueria-reservas/00-brief.md.
+
+      Reglas:
+      - No cambies el contrato del brief para acomodar la app; corrige la app.
+      - No debilites ni borres pruebas para ocultar fallos. Solo corrige una prueba
+        si tiene un error evidente y justifícalo en tu resumen.
+      - Si no existe el informe o no hay pruebas, ejecuta igualmente la verificación
+        que puedas (python -m py_compile app.py db.py) y revisa el brief.
+      - Repite la verificación tras cada corrección (máximo 3 ciclos). Si algo queda
+        fallando, repórtalo con exactitud; no lo ocultes.
+      - Responde <= 200 palabras: fallos corregidos, archivos tocados, comando final
+        y resultado de pytest, y riesgos pendientes.
+
+  - agent_id: "custom:revisor-codigo"
+    model: "opencode:kimi-k3"
+    tools: ["read_file", "list_files", "write_file", "run_command"]
+    max_iter: 8
+    task: |
+      Revisa la entrega final de proyectos/peluqueria-reservas/ contra el brief
+      docs/casos-de-uso/peluqueria-reservas/00-brief.md (criterios C1-C8).
+
+      Lee app.py, db.py, static/index.html, static/app.js, static/styles.css,
+      tests/ y README.md. Ejecuta una vez `python -m pytest -q` con workdir
+      proyectos/peluqueria-reservas. No modifiques app.py, db.py, static/, tests ni
+      README: tu única escritura es el informe.
+
+      Escribe el informe completo en
+      docs/casos-de-uso/peluqueria-reservas/raw/08-revision-final.md (<= 450 palabras)
+      con: veredicto (APROBADO / APROBADO CON CAMBIOS / RECHAZADO), resultado de
+      pytest, cumplimiento C1-C8, hasta 5 hallazgos priorizados con archivo,
+      evidencia y corrección mínima, y riesgos residuales. Revisa especialmente:
+      unicidad e inserción atómica, SQL parametrizado, validación de servidor,
+      alternativas coherentes, render seguro en frontend y alcance sin dependencias
+      prohibidas. Si no hay hallazgos, dilo; no inventes problemas.
+      Responde <= 180 palabras.
