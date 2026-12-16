@@ -8,6 +8,8 @@ interpretarlas.
 from __future__ import annotations
 
 import json
+import os
+import re
 import shlex
 import subprocess
 import time
@@ -18,6 +20,8 @@ MAX_READ_CHARS = 30_000
 MAX_LIST_ENTRIES = 300
 MAX_SEARCH_RESULTS = 40
 TEST_TIMEOUT_SECONDS = 300
+TEAMS_PYTEST_INI = ".teams_pytest.ini"
+_LOCAL_PYTEST_CONFIGS = ("pytest.ini", "pyproject.toml", "setup.cfg", "tox.ini")
 
 
 class WorkspaceError(RuntimeError):
@@ -142,8 +146,103 @@ def tool_search_files(ws: Workspace, args: Dict[str, Any]) -> str:
     return "\n".join(matches) if matches else "(sin coincidencias)"
 
 
+def _has_local_pytest_config(root: Path) -> bool:
+    """True si el workspace define su propia configuración de pytest."""
+    for name in _LOCAL_PYTEST_CONFIGS:
+        path = root / name
+        if not path.is_file():
+            continue
+        if name == "pytest.ini":
+            return True
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace").lower()
+        except Exception:
+            continue
+        if "[tool.pytest" in text or "[tool:pytest]" in text or re.search(r"^\[pytest\]", text, re.M):
+            return True
+    return False
+
+
+def _isolate_pytest_command(ws: Workspace, command: str) -> str:
+    """Evita que pytest herede la config de un repo padre (testpaths ajeno).
+
+    Si el workspace no tiene configuración propia y el comando es pytest sin
+    `-c`/`--config-file`, se inyecta una config local mínima en el workspace.
+    """
+    if "pytest" not in command:
+        return command
+    if re.search(r"(^|\s)(-c|--config-file)(\s|=)", command):
+        return command
+    if _has_local_pytest_config(ws.root):
+        return command
+    ini_path = ws.root / TEAMS_PYTEST_INI
+    if not ini_path.exists():
+        ini_path.write_text(
+            "[pytest]\n"
+            "testpaths = .\n"
+            "norecursedirs = node_modules .git .venv venv env dist build __pycache__ .pytest_cache\n",
+            encoding="utf-8",
+        )
+    # shlex.split(posix=True) se come los backslashes de Windows: usar POSIX path
+    ini_posix = ini_path.as_posix()
+    flag = f'-c "{ini_posix}"' if " " in ini_posix else f"-c {ini_posix}"
+    return f"{command} {flag}"
+
+
+def _looks_like_pytest(command: str) -> bool:
+    return "pytest" in command
+
+
+def _looks_like_structured_runner(command: str) -> bool:
+    """Runners cuyo output conocemos (pytest, vitest, jest, node --test)."""
+    low = command.lower()
+    return any(
+        token in low
+        for token in ("pytest", "vitest", "jest", "node --test", "npm test", "npm run test")
+    )
+
+
+def _count_collected(text: str) -> int:
+    m = re.search(r"collected\s+(\d+)\s+items?", text)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"Tests:\s+(\d+)\s+total", text)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"Tests\s+(\d+)\s+passed\s+\((\d+)\)", text)
+    if m:
+        return int(m.group(2))
+    m = re.search(r"^#\s*tests\s+(\d+)", text, re.M)
+    if m:
+        return int(m.group(1))
+    return 0
+
+
+def _count_passed(text: str) -> int:
+    m = re.search(r"(\d+)\s+passed", text)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"^#\s*pass\s+(\d+)", text, re.M)
+    return int(m.group(1)) if m else 0
+
+
+def _count_failed(text: str) -> int:
+    m = re.search(r"(\d+)\s+failed", text)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"^#\s*fail\s+(\d+)", text, re.M)
+    return int(m.group(1)) if m else 0
+
+
 def tool_run_tests(ws: Workspace, args: Dict[str, Any]) -> str:
     command = str(args.get("command") or "python -m pytest -q").strip()
+    timeout = args.get("timeout")
+    try:
+        timeout_s = int(timeout) if timeout else int(os.getenv("TEAMS_TEST_TIMEOUT") or TEST_TIMEOUT_SECONDS)
+    except (TypeError, ValueError):
+        timeout_s = TEST_TIMEOUT_SECONDS
+    if _looks_like_pytest(command):
+        command = _isolate_pytest_command(ws, command)
     started = time.perf_counter()
     try:
         proc = subprocess.run(
@@ -151,11 +250,11 @@ def tool_run_tests(ws: Workspace, args: Dict[str, Any]) -> str:
             cwd=ws.root,
             capture_output=True,
             text=True,
-            timeout=TEST_TIMEOUT_SECONDS,
+            timeout=timeout_s,
         )
     except subprocess.TimeoutExpired:
         return json.dumps(
-            {"exit_code": -1, "timeout": True, "passed": 0, "failed": 0, "collected": 0, "tail": f"Timeout (> {TEST_TIMEOUT_SECONDS}s)"},
+            {"exit_code": -1, "timeout": True, "passed": 0, "failed": 0, "collected": 0, "tail": f"Timeout (> {timeout_s}s)"},
             ensure_ascii=False,
         )
     out = (proc.stdout or "") + "\n" + (proc.stderr or "")
@@ -166,6 +265,10 @@ def tool_run_tests(ws: Workspace, args: Dict[str, Any]) -> str:
     if collected == 0 and (passed or failed):
         # pytest -q no imprime la línea "collected N items"
         collected = passed + failed
+    # Comando genérico (no pytest/vitest/jest/npm/node test): exit_code 0 cuenta como éxito
+    if collected == 0 and proc.returncode == 0 and not _looks_like_structured_runner(command):
+        collected = 1
+        passed = 1
     return json.dumps(
         {
             "exit_code": proc.returncode,
@@ -174,31 +277,11 @@ def tool_run_tests(ws: Workspace, args: Dict[str, Any]) -> str:
             "passed": passed,
             "failed": failed,
             "collected": collected,
+            "command": command,
             "tail": tail,
         },
         ensure_ascii=False,
     )
-
-
-def _count_collected(text: str) -> int:
-    import re
-
-    m = re.search(r"collected\s+(\d+)\s+items?", text)
-    return int(m.group(1)) if m else 0
-
-
-def _count_passed(text: str) -> int:
-    import re
-
-    m = re.search(r"(\d+)\s+passed", text)
-    return int(m.group(1)) if m else 0
-
-
-def _count_failed(text: str) -> int:
-    import re
-
-    m = re.search(r"(\d+)\s+failed", text)
-    return int(m.group(1)) if m else 0
 
 
 # ============================================

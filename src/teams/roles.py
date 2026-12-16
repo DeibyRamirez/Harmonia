@@ -6,7 +6,7 @@ por defecto con sus gates deterministas y bucles de corrección.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Dict, List, Optional
 
 DEFAULT_MODEL = "reasoning"
@@ -30,6 +30,10 @@ class RoleSpec:
         "No pegues el código completo."
     )
 
+    def clone(self, **changes: Any) -> "RoleSpec":
+        """Devuelve una copia del rol con overrides sin mutar la instancia global."""
+        return replace(self, **changes)
+
 
 ROLES: Dict[str, RoleSpec] = {
     "coordinador": RoleSpec(
@@ -45,7 +49,8 @@ ROLES: Dict[str, RoleSpec] = {
             "Definition of Done. No crees ningún otro archivo."
         ),
         tools=["make_dir", "write_file", "read_file", "list_files"],
-        max_tool_calls=12,
+        max_tool_calls=16,
+        max_tokens=5000,
     ),
     "analista-requisitos": RoleSpec(
         key="analista-requisitos",
@@ -60,7 +65,7 @@ ROLES: Dict[str, RoleSpec] = {
             "comprobable. No inventes requisitos fuera del objetivo."
         ),
         tools=["make_dir", "write_file", "read_file", "list_files"],
-        max_tool_calls=18,
+        max_tool_calls=20,
         max_tokens=6000,
     ),
     "arquitecto": RoleSpec(
@@ -77,8 +82,8 @@ ROLES: Dict[str, RoleSpec] = {
             "objetivo lo exija. El constructor seguirá tu documento al pie de la letra."
         ),
         tools=["make_dir", "write_file", "read_file", "list_files"],
-        max_tool_calls=18,
-        max_tokens=6000,
+        max_tool_calls=20,
+        max_tokens=7000,
     ),
     "constructor": RoleSpec(
         key="constructor",
@@ -95,12 +100,14 @@ ROLES: Dict[str, RoleSpec] = {
             "permita. Tareas típicas: crear directorios (make_dir), escribir código "
             "(write_file, un archivo por llamada), corregir (apply_patch) y ejecutar "
             "pruebas (run_tests). Lee cada archivo como máximo UNA vez y ejecuta "
-            "run_tests UNA vez; después termina con tu resumen."
+            "run_tests UNA vez; después termina con tu resumen. Divide archivos "
+            "grandes: ningún archivo de código o CSS debe superar ~140 líneas; si "
+            "hace falta, crea varios módulos pequeños en llamadas write_file separadas."
         ),
         tools=["make_dir", "write_file", "apply_patch", "read_file", "list_files", "search_files", "run_tests"],
         model=DEFAULT_MODEL,
-        max_tool_calls=40,
-        max_tokens=6000,
+        max_tool_calls=44,
+        max_tokens=7000,
     ),
     "qa": RoleSpec(
         key="qa",
@@ -114,12 +121,14 @@ ROLES: Dict[str, RoleSpec] = {
             "aplicación salvo fallos triviales de las propias pruebas (justifícalo). "
             "Si las pruebas fallan por defectos de la app, reporta con precisión: "
             "archivo de prueba, comando, error exacto y criterio afectado. Lee cada "
-            "archivo como máximo UNA vez; ejecuta run_tests UNA vez. Después escribe "
-            "tu informe en documentacion/06-qa.md y termina con tu resumen."
+            "archivo como máximo UNA vez; ejecuta run_tests UNA vez. Escribe pruebas "
+            "pequeñas (<=120 líneas por archivo; si necesitas más, crea otro test_*.py) "
+            "y no leas todo el proyecto. Después escribe tu informe en "
+            "documentacion/06-qa.md y termina con tu resumen."
         ),
         tools=["make_dir", "write_file", "apply_patch", "read_file", "list_files", "search_files", "run_tests"],
-        max_tool_calls=30,
-        max_tokens=5000,
+        max_tool_calls=36,
+        max_tokens=7000,
     ),
     "revisor": RoleSpec(
         key="revisor",
@@ -130,7 +139,10 @@ ROLES: Dict[str, RoleSpec] = {
             "pruebas y la documentación y los comparas con "
             "documentacion/01-requisitos.md. Ejecutas run_tests UNA sola vez para "
             "confirmar el estado real; no repitas lecturas ni búsquedas. No modificas "
-            "el código ni las pruebas. Escribes documentacion/07-revision.md con "
+            "el código ni las pruebas. Presupuesto ajustado: tras leer 01-requisitos.md "
+            "y como máximo 2-3 archivos clave, ejecuta run_tests y escribe "
+            "documentacion/07-revision.md ANTES de hacer lecturas adicionales. "
+            "Escribes documentacion/07-revision.md con "
             "hallazgos priorizados (Crítico/Alto/Medio/Bajo), evidencia y corrección "
             "esperada. Tu veredicto final debe empezar con una línea "
             "'VEREDICTO: APROBADO' o 'VEREDICTO: APROBADO CON CAMBIOS' o "
@@ -139,8 +151,8 @@ ROLES: Dict[str, RoleSpec] = {
             "tu resumen."
         ),
         tools=["read_file", "list_files", "search_files", "write_file", "run_tests"],
-        max_tool_calls=18,
-        max_tokens=4500,
+        max_tool_calls=24,
+        max_tokens=6000,
     ),
     "documentador": RoleSpec(
         key="documentador",
@@ -157,7 +169,7 @@ ROLES: Dict[str, RoleSpec] = {
         ),
         tools=["make_dir", "write_file", "read_file", "list_files"],
         max_tool_calls=24,
-        max_tokens=6000,
+        max_tokens=7000,
     ),
 }
 

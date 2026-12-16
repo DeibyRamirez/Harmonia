@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
 
@@ -15,6 +16,17 @@ MAX_CONTINUE_PROMPTS = 3
 TOOL_RESULT_MAX_CHARS = 4000
 TOOL_WINDOW_GROUPS = 6
 MAX_IDENTICAL_CALLS = 3
+DEFAULT_FINALIZE_RATIO = 0.75
+
+
+def _finalize_threshold(max_tool_calls: int) -> int:
+    """Nº de tool calls ejecutadas a partir del cual se fuerza el resumen final."""
+    try:
+        ratio = float(os.getenv("TEAMS_FINALIZE_RATIO") or DEFAULT_FINALIZE_RATIO)
+    except ValueError:
+        ratio = DEFAULT_FINALIZE_RATIO
+    ratio = min(max(ratio, 0.1), 0.95)
+    return max(1, int(max_tool_calls * ratio))
 
 
 class PauseRequested(Exception):
@@ -59,6 +71,8 @@ def run_agent(
                 "- Usa las herramientas disponibles cuando las necesites y tacha cada paso al completarlo.\n"
                 "- Completa TODOS los entregables de la tarea ANTES de dar tu resumen final.\n"
                 "- Escribe cada archivo completo con una llamada write_file por archivo.\n"
+                "- Divide archivos grandes: ningún archivo de código o CSS debe superar ~140 líneas; "
+                "si necesitas más contenido, crea varios archivos pequeños en llamadas write_file separadas.\n"
                 "- No repitas llamadas idénticas: cada lectura/búsqueda se hace una sola vez.\n"
                 "- No preguntes al usuario: decide razonablemente y anótalo en tu resumen.\n"
                 f"- {role.final_format}"
@@ -86,8 +100,8 @@ def run_agent(
     while chat_rounds < role.max_tool_calls:
         pause()
         chat_rounds += 1
-        # Finalización forzada: pasado el 70% del presupuesto, sin tools.
-        must_finalize = max(executed_total, chat_rounds) >= int(role.max_tool_calls * 0.7)
+        # Finalización forzada: pasado el umbral del presupuesto de tools, sin tools.
+        must_finalize = executed_total >= _finalize_threshold(role.max_tool_calls)
         tools_for_call: List[Dict[str, Any]] = [] if must_finalize else tool_schemas
         tail: List[Dict[str, Any]] = []
         if must_finalize:

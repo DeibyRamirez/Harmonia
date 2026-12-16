@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -55,11 +56,20 @@ class TeamLLM:
     temperature: float = 0.2
     max_tokens: int = 4096
     timeout: int = 180
+    # 0 = usar TEAMS_MAX_TOKEN_CEILING del entorno o el default histórico (8192)
+    max_token_ceiling: int = 0
 
     _meta: Dict[str, Any] = field(default_factory=dict, init=False, repr=False)
     _params: Dict[str, Any] = field(default_factory=dict, init=False, repr=False)
 
     def __post_init__(self) -> None:
+        ceiling = int(self.max_token_ceiling or 0)
+        if ceiling <= 0:
+            try:
+                ceiling = int(os.getenv("TEAMS_MAX_TOKEN_CEILING") or MAX_TOKEN_CEILING)
+            except ValueError:
+                ceiling = MAX_TOKEN_CEILING
+        self.max_token_ceiling = max(int(self.max_tokens), ceiling)
         resolved = LLMConfig.resolve_model(self.model)
         provider = str(resolved.get("provider") or "").lower()
         model_name = str(resolved.get("model") or "").lower()
@@ -231,11 +241,10 @@ class TeamLLM:
             return LLMResponse(text=final_text, tool_calls=calls, finish_reason=resp.finish_reason, usage=resp.usage)
         return resp
 
-    @staticmethod
-    def _escalate(base: int, attempt: int) -> int:
+    def _escalate(self, base: int, attempt: int) -> int:
         if attempt == 0:
             return base
-        return min(MAX_TOKEN_CEILING, int(base * (1.5 ** attempt)))
+        return min(self.max_token_ceiling, int(base * (1.5 ** attempt)))
 
 
 # ============================================

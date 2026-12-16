@@ -62,16 +62,29 @@ Invoke-RestMethod -Uri http://127.0.0.1:8000/teams/runs/<id>/events    # trazabi
 # Pausar / reanudar
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/teams/runs/<id>/pause
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/teams/runs/<id>/resume
+
+# Reintentar un run fallido o pausado (desde la fase fallida o una indicada)
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/teams/runs/<id>/retry -ContentType application/json -Body '{"from_phase":"qa"}'
 ```
 
 ## Configuración del run (`config`)
 
 | Clave | Descripción |
 |---|---|
-| `models` | Modelo por rol, p. ej. `{"constructor": "opencode:kimi-k3"}` |
-| `tools` | Override de tools por rol |
+| `models` | Modelo por rol, p. ej. `{"constructor": "opencode:deepseek-v4.1-flash"}` |
+| `tools` | Override de tools por rol (no muta los roles globales) |
+| `role_overrides` | Sobrescribe límites por rol: `{"qa": {"max_tool_calls": 36, "max_tokens": 7000}}` |
 | `max_cycles` | Ciclos de corrección máximos (default 3) |
 | `timeout` | Timeout por llamada al modelo en segundos (default 180) |
+| `max_token_ceiling` | Techo de escalado de tokens (env `TEAMS_MAX_TOKEN_CEILING`, default 8192) |
+| `test_command` | Comando del gate de pruebas (default `python -m pytest -q`; soporta vitest/jest/node test) |
+| `test_timeout` | Timeout del comando de pruebas en segundos (env `TEAMS_TEST_TIMEOUT`, default 300) |
+| `context_max_chars` / `context_doc_max_chars` | Límites del contexto documental por fase |
+| `finalize_ratio` (env `TEAMS_FINALIZE_RATIO`) | % del presupuesto de tools antes de forzar resumen final (default 0.75) |
+
+### Aislamiento de pytest
+
+Si el workspace no tiene `pytest.ini`/`pyproject.toml`/`setup.cfg`/`tox.ini` propios y el comando usa pytest, el runner inyecta `.teams_pytest.ini` en el workspace para que no herede `testpaths` de un repo padre. El contexto documental es por fase (plan, requisitos, arquitectura, implementación, QA, revisión, documentación) y el resultado del gate de tests se reutiliza en el chequeo final.
 
 ## Entregables esperados en el proyecto
 

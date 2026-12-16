@@ -43,8 +43,13 @@ def _ensure_initialized() -> None:
 def _conn():
     path = get_db_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(path, timeout=10.0)
+    con = sqlite3.connect(path, timeout=15.0)
     con.row_factory = sqlite3.Row
+    try:
+        con.execute("PRAGMA busy_timeout=5000")
+        con.execute("PRAGMA journal_mode=WAL")
+    except sqlite3.Error:
+        pass
     return con
 
 
@@ -63,6 +68,8 @@ def init_db() -> None:
                 phase_index INTEGER NOT NULL DEFAULT 0,
                 cycle INTEGER NOT NULL DEFAULT 0,
                 pause_requested INTEGER NOT NULL DEFAULT 0,
+                feedback TEXT,
+                retry_count INTEGER NOT NULL DEFAULT 0,
                 error TEXT,
                 started_at TEXT,
                 updated_at TEXT,
@@ -95,6 +102,12 @@ def init_db() -> None:
             CREATE INDEX IF NOT EXISTS ix_team_events_run ON team_events(run_id);
             """
         )
+        # Migración ligera para bases existentes (columnas añadidas en mejoras)
+        cols = {row[1] for row in con.execute("PRAGMA table_info(team_runs)").fetchall()}
+        if "feedback" not in cols:
+            con.execute("ALTER TABLE team_runs ADD COLUMN feedback TEXT")
+        if "retry_count" not in cols:
+            con.execute("ALTER TABLE team_runs ADD COLUMN retry_count INTEGER NOT NULL DEFAULT 0")
         con.commit()
 
 
@@ -133,7 +146,7 @@ def update_run(run_id: str, **fields: Any) -> None:
     _ensure_initialized()
     allowed = {
         "status", "phase", "phase_index", "cycle", "pause_requested",
-        "error", "started_at", "finished_at",
+        "error", "started_at", "finished_at", "feedback", "retry_count",
     }
     updates = {k: v for k, v in fields.items() if k in allowed}
     if not updates:
@@ -146,6 +159,37 @@ def update_run(run_id: str, **fields: Any) -> None:
             (*updates.values(), run_id),
         )
         con.commit()
+
+
+def reset_run_for_retry(run_id: str, from_phase: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """Prepara un run failed/paused para reintentarlo desde la fase fallida.
+
+    Conserva workspace, documentos y tareas; limpia error/cierre y reinicia el
+    contador de ciclos para permitir nuevas correcciones.
+    """
+    _ensure_initialized()
+    run = get_run(run_id)
+    if not run:
+        return None
+    if run.get("status") not in ("failed", "paused"):
+        raise ValueError(f"Solo se puede reintentar un run fallido o pausado ({run.get('status')})")
+    fields: Dict[str, Any] = {
+        "status": "created",
+        "error": None,
+        "finished_at": None,
+        "pause_requested": 0,
+        "cycle": 0,
+        "retry_count": int(run.get("retry_count") or 0) + 1,
+    }
+    if from_phase:
+        from src.teams.roles import PHASES, phase_index  # import local para evitar ciclos
+
+        idx = phase_index(from_phase)
+        fields["phase_index"] = idx
+        fields["phase"] = PHASES[idx]["phase"]
+    update_run(run_id, **fields)
+    add_event(run_id, "run.retry", {"run_id": run_id, "from_phase": (get_run(run_id) or {}).get("phase")})
+    return get_run(run_id)
 
 
 def list_runs(limit: int = 50) -> List[Dict[str, Any]]:
