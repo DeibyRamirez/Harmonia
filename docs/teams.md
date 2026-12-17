@@ -81,6 +81,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/teams/runs/<id>/retry 
 | `test_timeout` | Timeout del comando de pruebas en segundos (env `TEAMS_TEST_TIMEOUT`, default 300) |
 | `context_max_chars` / `context_doc_max_chars` | Límites del contexto documental por fase |
 | `finalize_ratio` (env `TEAMS_FINALIZE_RATIO`) | % del presupuesto de tools antes de forzar resumen final (default 0.75) |
+| `TEAMS_HEARTBEAT_SECONDS` (env) | Intervalo de eventos `agent.heartbeat` mientras el modelo responde (default 15 s; 0 lo desactiva) |
 
 ### Aislamiento de pytest
 

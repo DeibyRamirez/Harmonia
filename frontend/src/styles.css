@@ -1891,6 +1891,10 @@ input[type="checkbox"] {
   padding: 0 4px;
 }
 
+.progress-warning {
+  color: #e0a020;
+}
+
 .typing-bubble {
   display: flex;
   gap: 4px;

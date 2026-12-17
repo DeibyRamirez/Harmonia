@@ -220,10 +220,11 @@ datetime.now(timezone.utc).replace(tzinfo=None)
 ### 21. “El modelo no respondió: … respuesta vacía”
 **Causa**: modelos razonadores (p. ej. `deepseek-v4.1-flash`) consumen todo `max_tokens` en `reasoning_content` y dejan `content` vacío con `finish_reason=length`.
 **Solución implementada**:
-- El backend reintenta automáticamente con más tokens (hasta 4096).
-- El chat usa **2500** por defecto; si usas un modelo muy razonador, selecciona **Detallada (4096)**.
+- El backend usa **streaming** y reintenta automáticamente escalando tokens: p. ej. 2500 → 5000 → **8192** (tope configurable con `HARMONIA_CHAT_MAX_TOKENS`). En los reintentos envía `reasoning_effort: low` si el proveedor lo soporta (`HARMONIA_REASONING_EFFORT`).
+- El chat usa **2500** por defecto; para documentos largos selecciona **Muy detallada (8192)** en el compositor (o `max_tokens=8192` en la API).
 - Si aun así queda vacío, el error indica el `finish_reason`; cambia a un modelo no razonador (p. ej. `glm-5.3-flash`, `qwen3.8-flash`) o a otro proveedor.
-- El modelo usado y las métricas quedan en la respuesta/bitácora para diagnosticar.
+- **Progreso y watchdog**: mientras el modelo trabaja, la UI consulta `GET /agents/chat/progress/{agent_id}` cada 2 s (sin gastar tokens) y muestra si está razonando, escribiendo, reintentando, cuántos caracteres lleva y cuánto tiempo lleva sin actividad. Si el stream deja de emitir actividad más de `HARMONIA_STALL_SECONDS` (60 s por defecto), la llamada se cancela para no seguir consumiendo tokens y se informa del estancamiento.
+- En el **motor de equipos**, cada llamada LLM emite eventos `agent.heartbeat` (cada `TEAMS_HEARTBEAT_SECONDS`, 15 s por defecto) para distinguir un agente que sigue trabajando de uno colgado.
 
 ### 17. “Consolidar” no añade conocimiento
 **Causas**: la bitácora está vacía, el LLM consideró que no había aprendizajes nuevos (`SIN_APRENDIZAJES`) o `auto_learn: false`.

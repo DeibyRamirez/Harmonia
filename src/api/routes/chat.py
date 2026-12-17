@@ -34,6 +34,7 @@ from src.core.chat_store import (
     get_messages,
     needs_summary,
 )
+from src.core import generation_monitor
 from loguru import logger
 
 router = APIRouter(prefix="/agents", tags=["custom-agents"])
@@ -106,7 +107,7 @@ class ChatRequest(BaseModel):
         description="Slot (`fast`/`reasoning`/`code`) o modelo (`opencode:kimi-k3`, `ollama:llama3.2:3b`)",
     )
     temperature: float = Field(0.5, ge=0.0, le=1.5)
-    max_tokens: int = Field(2500, ge=64, le=4096)
+    max_tokens: int = Field(2500, ge=64, le=8192)
     mentions: List[str] = Field(
         default_factory=list,
         description="IDs de agentes llamados directamente (@menciones)",
@@ -235,6 +236,16 @@ async def consolidate_custom_agent_endpoint(
 # ============================================
 # Chat
 # ============================================
+@router.get("/chat/progress/{agent_id}")
+def chat_progress_endpoint(agent_id: str):
+    """Progreso en vivo (sin gastar tokens) de la generación activa de un agente.
+
+    La UI lo consulta periódicamente durante la espera para distinguir entre
+    "está trabajando" y "quedó sin actividad / estancado".
+    """
+    return generation_monitor.snapshot(agent_id)
+
+
 @router.get("/chat/{agent_id}", response_model=List[ChatMessage])
 def get_chat_history(agent_id: str):
     """Historial persistido de la conversación con un agente."""

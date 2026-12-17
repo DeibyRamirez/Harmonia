@@ -10,7 +10,7 @@ La app combina un backend **Python/FastAPI**, una UI **React/Vite** y una capa d
 
 ![Vista de la app de escritorio](docs/desktop-preview.png)
 
-> **Estado:** `v0.1.0` (alpha funcional). Validado en Windows 11: **270 tests**, arranque de escritorio en 3.5-6 s, cierre en 2.3-2.5 s y paquete portable probado desde otra carpeta. Ver [`docs/audit-2026-12-11.md`](docs/audit-2026-12-11.md).
+> **Estado:** `v0.1.0` (alpha funcional). Validado en Windows 11: **279 tests**, arranque de escritorio en 3.5-6 s, cierre en 2.3-2.5 s y paquete portable probado desde otra carpeta. Ver [`docs/audit-2026-12-11.md`](docs/audit-2026-12-11.md).
 
 ---
 
@@ -311,7 +311,7 @@ sistema_agentes/
 ├── scripts/                # prepare_brand_assets.py (regenera marca)
 ├── agents_custom/          # Perfiles .md (revisar antes de publicar)
 ├── docs/                   # Arquitectura, API, UI, desktop, auditoría...
-├── tests/                  # 270 tests (1 integración excluida)
+├── tests/                  # 279 tests (1 integración excluida)
 ├── deploy/observability/   # Prometheus + Grafana
 ├── migrations/             # Alembic
 └── SECURITY.md             # Modelo de amenazas y checklist
@@ -322,7 +322,7 @@ sistema_agentes/
 ## Testing y CI
 
 ```powershell
-python -m pytest -q                 # 270 passing, 1 integración deseleccionada
+python -m pytest -q                 # 279 passing, 1 integración deseleccionada
 python -m pytest -m integration     # requiere Ollama/red/MCP reales
 cd frontend; npm run build          # tsc --noEmit + vite build
 ```

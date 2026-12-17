@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
 
@@ -17,6 +19,16 @@ TOOL_RESULT_MAX_CHARS = 4000
 TOOL_WINDOW_GROUPS = 6
 MAX_IDENTICAL_CALLS = 3
 DEFAULT_FINALIZE_RATIO = 0.75
+DEFAULT_HEARTBEAT_SECONDS = 15.0
+
+
+def _heartbeat_interval() -> float:
+    """Intervalo de latido mientras el LLM responde (0 lo desactiva)."""
+    try:
+        value = float(os.getenv("TEAMS_HEARTBEAT_SECONDS") or DEFAULT_HEARTBEAT_SECONDS)
+    except ValueError:
+        value = DEFAULT_HEARTBEAT_SECONDS
+    return max(0.0, value)
 
 
 def _finalize_threshold(max_tool_calls: int) -> int:
@@ -116,7 +128,34 @@ def run_agent(
                 }
             )
         emit("agent.llm.call", {"iteration": chat_rounds, "messages": len(window) + 2})
-        resp = llm.chat(_rebuild_messages(tail), tools_for_call)
+        # Latido de progreso mientras el modelo responde: permite distinguir
+        # "sigue trabajando" de una llamada colgada sin gastar tokens extra.
+        beat_interval = _heartbeat_interval()
+        stop_beat = threading.Event()
+        beat_started = time.monotonic()
+        beat_thread: Optional[threading.Thread] = None
+        if beat_interval > 0:
+            def _beat() -> None:
+                while not stop_beat.wait(beat_interval):
+                    emit(
+                        "agent.heartbeat",
+                        {
+                            "iteration": chat_rounds,
+                            "elapsed_seconds": round(time.monotonic() - beat_started, 1),
+                            "tools_executed": executed_total,
+                        },
+                    )
+
+            beat_thread = threading.Thread(
+                target=_beat, daemon=True, name=f"team-heartbeat-{role.key}"
+            )
+            beat_thread.start()
+        try:
+            resp = llm.chat(_rebuild_messages(tail), tools_for_call)
+        finally:
+            stop_beat.set()
+            if beat_thread is not None:
+                beat_thread.join(timeout=0.1)
         for k, v in resp.usage.items():
             usage_total[k] = usage_total.get(k, 0) + v
 

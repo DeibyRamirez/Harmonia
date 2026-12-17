@@ -4,6 +4,7 @@ import type {
   AgentActivityStatus,
   ChatAgent,
   ChatMessage,
+  ChatProgress,
   CustomAgentDetail,
   Schedule,
 } from "../types";
@@ -24,6 +25,7 @@ const LENGTHS = [
   { value: 900, label: "Breve" },
   { value: 2500, label: "Normal" },
   { value: 4096, label: "Detallada" },
+  { value: 8192, label: "Muy detallada" },
 ];
 
 const IMAGE_SIZES = [
@@ -103,6 +105,7 @@ export function Chat({
   const [busy, setBusy] = useState(false);
   const [busyStartedAt, setBusyStartedAt] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
+  const [progress, setProgress] = useState<ChatProgress | null>(null);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [model, setModel] = useState("slot:reasoning");
@@ -243,6 +246,34 @@ export function Chat({
     return () => window.clearInterval(timer);
   }, [busyStartedAt]);
 
+  // Sondeo periódico del progreso real (sin gastar tokens): permite ver si el
+  // modelo está razonando/escribiendo o si quedó sin actividad.
+  useEffect(() => {
+    if (!busy || !agent) {
+      setProgress(null);
+      return;
+    }
+    let alive = true;
+    const ids = [agent.id, ...mentions.map((item) => item.id)];
+    const poll = async () => {
+      try {
+        const snapshots = await Promise.all(
+          ids.map((id) => api.chatProgress(id).catch(() => null))
+        );
+        const active = snapshots.find((snapshot) => snapshot?.active);
+        if (alive) setProgress(active ?? snapshots[0] ?? null);
+      } catch {
+        /* el sondeo de progreso es opcional */
+      }
+    };
+    poll();
+    const timer = window.setInterval(poll, 2000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [busy, agent, mentions]);
+
   // Al cambiar de asistente se limpian las menciones pendientes.
   useEffect(() => {
     setMentions([]);
@@ -329,6 +360,7 @@ export function Chat({
     setBusy(true);
     setBusyStartedAt(Date.now());
     setElapsed(0);
+    setProgress(null);
     setError(null);
     onAgentActivity?.(agent.id, activeMentions.length ? "waiting" : "typing");
     activeMentions.forEach((item) => onAgentActivity?.(item.id, "typing"));
@@ -371,6 +403,7 @@ export function Chat({
     } finally {
       setBusy(false);
       setBusyStartedAt(null);
+      setProgress(null);
     }
   };
 
@@ -658,7 +691,31 @@ export function Chat({
                         .map((item) => `@${item.name}`)
                         .join(", ")}`
                     : ""}
+                  {progress?.active
+                    ? progress.status === "reasoning"
+                      ? " · razonando"
+                      : progress.status === "writing"
+                        ? " · escribiendo"
+                        : progress.status === "retrying"
+                          ? " · reintentando"
+                          : ""
+                    : ""}
+                  {progress?.active && progress.attempt > 1
+                    ? ` · intento ${progress.attempt}/${progress.max_attempts}`
+                    : ""}
+                  {progress?.active && progress.reasoning_chars > 0
+                    ? ` · ${progress.reasoning_chars} car. razonados`
+                    : ""}
+                  {progress?.active && progress.chars_received > 0
+                    ? ` · ${progress.chars_received} car. escritos`
+                    : ""}
+                  {progress?.active && progress.idle_seconds >= 5
+                    ? ` · sin actividad ${Math.floor(progress.idle_seconds)}s`
+                    : ""}
                   {elapsed > 0 ? ` · ${formatElapsed(elapsed)}` : ""}
+                  {progress?.active && progress.warning ? (
+                    <span className="progress-warning"> · ⚠ {progress.warning}</span>
+                  ) : null}
                 </div>
               </div>
             </div>

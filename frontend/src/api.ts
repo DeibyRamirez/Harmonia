@@ -3,6 +3,7 @@ import type {
   AgentType,
   ChatAgent,
   ChatMessage,
+  ChatProgress,
   ChatResponse,
   CrewExecutionDetail,
   CrewExecutionSummary,
@@ -161,6 +162,10 @@ export const api = {
   chatHistory: (agentId: string) =>
     fetch(`/agents/chat/${encodeURIComponent(agentId)}`).then((r) =>
       json<ChatMessage[]>(r)
+    ),
+  chatProgress: (agentId: string) =>
+    fetch(`/agents/chat/progress/${encodeURIComponent(agentId)}`).then((r) =>
+      json<ChatProgress>(r)
     ),
   sendChat: (body: {
     agent_id: string;

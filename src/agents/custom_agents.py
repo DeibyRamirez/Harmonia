@@ -26,8 +26,10 @@ El usuario aporta nombre + contexto y el sistema "idea" el rol y el .md
 from __future__ import annotations
 
 import os
+import queue
 import re
 import threading
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -37,6 +39,7 @@ import yaml
 from loguru import logger
 
 from src.config.llms import LLMConfig
+from src.core import generation_monitor
 from src.tools.herramientas import TOOL_FUNCTIONS, get_available_tools
 
 # Raíz del proyecto (src/agents/custom_agents.py -> parents[2]).
@@ -912,6 +915,258 @@ def _extract_message_text(message: Any) -> str:
     ).strip()
 
 
+CHAT_MAX_OUTPUT_TOKENS = 8192
+
+
+def _chat_max_output_tokens() -> int:
+    """Tope de salida del chat (configurable con HARMONIA_CHAT_MAX_TOKENS)."""
+    try:
+        cap = int(os.getenv("HARMONIA_CHAT_MAX_TOKENS") or CHAT_MAX_OUTPUT_TOKENS)
+    except (TypeError, ValueError):
+        cap = CHAT_MAX_OUTPUT_TOKENS
+    return max(4096, min(cap, 32000))
+
+
+def _obj_get(obj: Any, name: str, default: Any = None) -> Any:
+    if isinstance(obj, dict):
+        return obj.get(name, default)
+    return getattr(obj, name, default)
+
+
+class _StreamUnsupported(Exception):
+    """El proveedor no soporta streaming; se usa la llamada clásica."""
+
+
+def _is_stream_unsupported_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return any(
+        frag in text
+        for frag in (
+            "stream",
+            "not support",
+            "unsupported",
+            "invalid parameter",
+            "unexpected keyword",
+            "unknown parameter",
+        )
+    )
+
+
+def _is_param_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return any(
+        frag in text
+        for frag in (
+            "reasoning_effort",
+            "unknown parameter",
+            "unexpected keyword",
+            "unsupported parameter",
+            "invalid parameter",
+        )
+    )
+
+
+def _close_stream(stream: Any) -> None:
+    for attr in ("close", "aclose"):
+        closer = getattr(stream, attr, None)
+        if callable(closer):
+            try:
+                closer()
+            except Exception:  # noqa: BLE001
+                pass
+            return
+
+
+def _stream_completion(
+    messages: List[Dict[str, str]],
+    call_params: Dict[str, Any],
+    temperature: float,
+    tokens: int,
+    timeout: int,
+    stall_seconds: float,
+) -> Dict[str, Any]:
+    """Llama con streaming y watchdog de inactividad (cancela si se estanca)."""
+    from litellm import completion
+
+    stream = completion(
+        messages=messages,
+        temperature=temperature,
+        max_tokens=tokens,
+        timeout=timeout,
+        stream=True,
+        **call_params,
+    )
+    events: "queue.Queue[tuple]" = queue.Queue()
+
+    def reader() -> None:
+        try:
+            for chunk in stream:
+                events.put(("chunk", chunk))
+            events.put(("done", None))
+        except Exception as exc:  # noqa: BLE001
+            events.put(("error", exc))
+
+    thread = threading.Thread(target=reader, daemon=True, name="harmonia-llm-stream")
+    thread.start()
+    started = time.monotonic()
+    last_activity = started
+    text_parts: List[str] = []
+    reasoning_chars = 0
+    finish_reason: Optional[str] = None
+    usage: Any = None
+    chunks = 0
+    got_chunk = False
+    total_timeout = max(1.0, float(timeout))
+
+    poll_timeout = min(0.5, max(0.05, stall_seconds / 2))
+    while True:
+        now = time.monotonic()
+        if now - started > total_timeout:
+            _close_stream(stream)
+            raise TimeoutError(f"El modelo no terminó en {int(total_timeout)}s")
+        if now - last_activity > stall_seconds:
+            message = (
+                f"El modelo dejó de responder durante {int(max(1, stall_seconds))}s sin actividad; "
+                "generación cancelada para no seguir consumiendo tokens."
+            )
+            generation_monitor.mark_stalled(message)
+            _close_stream(stream)
+            raise RuntimeError(message)
+        try:
+            kind, item = events.get(timeout=poll_timeout)
+        except queue.Empty:
+            continue
+        if kind == "error":
+            exc = item
+            if not got_chunk and isinstance(exc, Exception) and _is_stream_unsupported_error(exc):
+                raise _StreamUnsupported(str(exc)) from exc
+            raise exc
+        if kind == "done":
+            break
+        got_chunk = True
+        last_activity = time.monotonic()
+        chunk = item
+        usage_chunk = _obj_get(chunk, "usage")
+        if usage_chunk:
+            usage = usage_chunk
+        choices = _obj_get(chunk, "choices") or []
+        if not choices:
+            continue
+        choice = choices[0]
+        delta = _obj_get(choice, "delta") or _obj_get(choice, "message") or choice
+        content = _obj_get(delta, "content")
+        reasoning = _obj_get(delta, "reasoning_content") or _obj_get(delta, "reasoning")
+        finish = _obj_get(choice, "finish_reason")
+        if finish:
+            finish_reason = str(finish)
+        text_delta = ""
+        if isinstance(content, str):
+            text_delta = content
+        elif isinstance(content, list):
+            parts: List[str] = []
+            for block in content:
+                if isinstance(block, str):
+                    parts.append(block)
+                elif isinstance(block, dict):
+                    if str(block.get("type") or "").lower() in ("text", "output_text", "input_text"):
+                        parts.append(str(block.get("text") or block.get("content") or ""))
+            text_delta = "".join(parts)
+        elif content:
+            text_delta = str(content)
+        r_chars = len(str(reasoning or ""))
+        if text_delta:
+            text_parts.append(text_delta)
+        reasoning_chars += r_chars
+        chunks += 1
+        generation_monitor.update_generation(
+            chunk={
+                "chars": len(text_delta),
+                "reasoning_chars": r_chars,
+            }
+        )
+
+    text = "".join(text_parts).strip()
+    blocks = [{"type": "text", "text": text}] if text else []
+    return {
+        "text": text,
+        "finish_reason": finish_reason,
+        "reasoning_chars": reasoning_chars,
+        "blocks": blocks,
+        "usage": usage,
+        "chunks": chunks,
+    }
+
+
+def _nonstream_completion(
+    messages: List[Dict[str, str]],
+    call_params: Dict[str, Any],
+    temperature: float,
+    tokens: int,
+    timeout: int,
+) -> Dict[str, Any]:
+    """Llamada clásica (fallback si el proveedor no soporta streaming)."""
+    from litellm import completion
+
+    response = completion(
+        messages=messages,
+        temperature=temperature,
+        max_tokens=tokens,
+        timeout=timeout,
+        **call_params,
+    )
+    choice = response.choices[0] if response.choices else None
+    if choice is None:
+        return {
+            "text": "",
+            "finish_reason": None,
+            "reasoning_chars": 0,
+            "blocks": [],
+            "usage": None,
+        }
+    blocks = _extract_content_blocks(choice.message)
+    text = "\n\n".join(
+        str(block.get("text") or "")
+        for block in blocks
+        if block.get("type") == "text"
+    ).strip()
+    reasoning = getattr(choice.message, "reasoning_content", None)
+    reasoning_chars = len(str(reasoning or ""))
+    return {
+        "text": text,
+        "finish_reason": getattr(choice, "finish_reason", None),
+        "reasoning_chars": reasoning_chars,
+        "blocks": blocks,
+        "usage": getattr(response, "usage", None),
+    }
+
+
+def _completion_once(
+    messages: List[Dict[str, str]],
+    params: Dict[str, Any],
+    temperature: float,
+    tokens: int,
+    timeout: int,
+    stall_seconds: float,
+    extra_params: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    call_params = dict(params)
+    if extra_params:
+        call_params.update(extra_params)
+    try:
+        return _stream_completion(
+            messages, call_params, temperature, tokens, timeout, stall_seconds
+        )
+    except _StreamUnsupported as exc:
+        logger.info(f"Streaming no soportado por el proveedor ({exc}); usando llamada clásica")
+    except Exception as exc:  # noqa: BLE001
+        if extra_params and _is_param_error(exc):
+            raise
+        if not _is_stream_unsupported_error(exc):
+            raise
+        logger.info(f"Streaming no soportado por el proveedor ({exc}); usando llamada clásica")
+    return _nonstream_completion(messages, call_params, temperature, tokens, timeout)
+
+
 def _completion_text(
     messages: List[Dict[str, str]],
     params: Dict[str, Any],
@@ -919,77 +1174,95 @@ def _completion_text(
     max_tokens: int,
     timeout: int = 300,
 ) -> Dict[str, Any]:
-    """Llama al LLM y evita respuestas vacías por modelos razonadores.
+    """Llama al LLM con streaming, watchdog de estancamiento y reintento escalonado.
 
-    Si el modelo gasta todo `max_tokens` en `reasoning_content` y devuelve
-    `finish_reason=length` con content vacío, reintenta con 4096 tokens.
+    - Emite progreso al monitor (sin gastar tokens) para que la UI consulte la
+      generación activa.
+    - Si el modelo razonador agota `max_tokens` sin devolver texto, reintenta
+      escalando el presupuesto hasta `_chat_max_output_tokens()` (8192 por
+      defecto), usando `reasoning_effort` bajo si el proveedor lo soporta.
+    - Si el stream deja de emitir actividad más de `HARMONIA_STALL_SECONDS`,
+      se cancela para no seguir consumiendo tokens.
     """
-    from litellm import completion
-
-    budget = max(64, min(int(max_tokens), 4096))
-
-    def _once(tokens: int):
-        response = completion(
-            messages=messages,
-            temperature=max(0.0, min(float(temperature), 1.5)),
-            max_tokens=tokens,
-            timeout=timeout,
-            **params,
-        )
-        choice = response.choices[0] if response.choices else None
-        if choice is None:
-            return response, "", None, 0, []
-        blocks = _extract_content_blocks(choice.message)
-        text = "\n\n".join(
-            str(block.get("text") or "")
-            for block in blocks
-            if block.get("type") == "text"
-        ).strip()
-        reasoning = getattr(choice.message, "reasoning_content", None)
-        reasoning_chars = len(str(reasoning or ""))
-        return (
-            response,
-            text,
-            getattr(choice, "finish_reason", None),
-            reasoning_chars,
-            blocks,
-        )
-
-    response, text, finish_reason, reasoning_chars, blocks = _once(budget)
-    if not text and not blocks and (finish_reason == "length" or reasoning_chars):
-        retry_budget = min(4096, max(2500, budget * 2))
-        if retry_budget > budget:
-            logger.info(
-                f"Respuesta vacía (finish={finish_reason}, reasoning={reasoning_chars} chars); "
-                f"reintentando con max_tokens={retry_budget}"
+    cap = _chat_max_output_tokens()
+    first_budget = max(64, min(int(max_tokens), cap))
+    budgets: List[int] = [first_budget]
+    while len(budgets) < 3:
+        current = budgets[-1]
+        if current >= cap:
+            break
+        nxt = min(cap, max(4096, current * 2))
+        if nxt <= current:
+            break
+        budgets.append(nxt)
+    stall_seconds = generation_monitor.env_float("HARMONIA_STALL_SECONDS", 60.0, 0.1)
+    effort = (os.getenv("HARMONIA_REASONING_EFFORT") or "low").strip() or None
+    model_name = str(params.get("model") or "").lower()
+    can_effort = bool(effort) and not model_name.startswith("ollama/")
+    last: Dict[str, Any] = {}
+    try:
+        for idx, tokens in enumerate(budgets):
+            is_retry = idx > 0
+            generation_monitor.update_generation(
+                attempt=idx + 1,
+                max_attempts=len(budgets),
+                status="retrying" if is_retry else "starting",
             )
-            (
-                response,
-                text,
-                finish_reason,
-                reasoning_chars,
-                blocks,
-            ) = _once(retry_budget)
+            extra = {"reasoning_effort": effort} if (is_retry and can_effort) else None
+            try:
+                result = _completion_once(
+                    messages,
+                    params,
+                    temperature,
+                    tokens,
+                    timeout,
+                    stall_seconds,
+                    extra_params=extra,
+                )
+            except Exception as exc:  # noqa: BLE001
+                if extra and _is_param_error(exc):
+                    logger.info(
+                        "reasoning_effort no soportado por el proveedor; reintentando sin él"
+                    )
+                    result = _completion_once(
+                        messages, params, temperature, tokens, timeout, stall_seconds
+                    )
+                else:
+                    raise
+            last = result
+            if result["text"] or result["blocks"]:
+                return {
+                    "text": result["text"],
+                    "finish_reason": result["finish_reason"],
+                    "reasoning_chars": result["reasoning_chars"],
+                    "usage": result.get("usage"),
+                    "content_blocks": result["blocks"],
+                }
+            if result["finish_reason"] != "length" and not result["reasoning_chars"]:
+                break
+            if idx < len(budgets) - 1:
+                logger.info(
+                    f"Respuesta vacía (finish={result['finish_reason']}, "
+                    f"reasoning={result['reasoning_chars']} chars); "
+                    f"reintentando con max_tokens={budgets[idx + 1]}"
+                )
+    except Exception as exc:
+        generation_monitor.update_generation(status="error", error=str(exc))
+        raise
 
-    if not text and not blocks:
-        if finish_reason == "length" or reasoning_chars:
-            raise RuntimeError(
-                "El modelo no devolvió texto porque agotó max_tokens razonando "
-                f"(finish_reason={finish_reason}). Selecciona 'Detallada' (4096 tokens) "
-                "en el chat o usa un modelo no razonador."
-            )
-        raise RuntimeError(
-            f"El modelo devolvió una respuesta vacía (finish_reason={finish_reason})."
+    finish_reason = last.get("finish_reason")
+    reasoning_chars = int(last.get("reasoning_chars") or 0)
+    if finish_reason == "length" or reasoning_chars:
+        message = (
+            "El modelo no devolvió texto porque agotó max_tokens razonando "
+            f"(finish_reason={finish_reason}). Prueba 'Muy detallada' (8192 tokens) "
+            "en el chat, acorta la petición o usa un modelo no razonador."
         )
-
-    usage = getattr(response, "usage", None)
-    return {
-        "text": text,
-        "finish_reason": finish_reason,
-        "reasoning_chars": reasoning_chars,
-        "usage": usage,
-        "content_blocks": blocks,
-    }
+        generation_monitor.update_generation(status="error", error=message)
+        raise RuntimeError(message)
+    message = f"El modelo devolvió una respuesta vacía (finish_reason={finish_reason})."
+    generation_monitor.update_generation(status="error", error=message)
+    raise RuntimeError(message)
 
 
 def chat_completion(
@@ -1034,13 +1307,21 @@ def chat_completion(
     payload = [{"role": "system", "content": system}] + history
 
     started = _time.time()
-    result = _completion_text(
-        payload,
-        params,
-        temperature=temperature,
-        max_tokens=budget,
-        timeout=timeout,
-    )
+    model_label = str(resolved.get("effective_model") or resolved.get("model") or "")
+    with generation_monitor.generation_context(
+        agent_id, model=model_label, kind="chat", max_attempts=3
+    ):
+        try:
+            result = _completion_text(
+                payload,
+                params,
+                temperature=temperature,
+                max_tokens=budget,
+                timeout=timeout,
+            )
+        except Exception as exc:
+            generation_monitor.update_generation(status="error", error=str(exc))
+            raise
     return {
         "reply": result["text"],
         "content_blocks": result.get("content_blocks", []),

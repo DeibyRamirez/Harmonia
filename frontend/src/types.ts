@@ -232,6 +232,24 @@ export interface ChatResponse {
   activity_updated: boolean;
 }
 
+export interface ChatProgress {
+  id?: string | null;
+  agent_id: string;
+  kind?: string | null;
+  model?: string | null;
+  active: boolean;
+  status: string;
+  attempt: number;
+  max_attempts: number;
+  elapsed_seconds: number;
+  idle_seconds: number;
+  chunks: number;
+  chars_received: number;
+  reasoning_chars: number;
+  warning?: string | null;
+  error?: string | null;
+}
+
 // ============================================
 // Configuración de proveedores LLM
 // ============================================
