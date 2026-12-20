@@ -5,7 +5,7 @@ ollama==0.3.0
 
 # Configuration & Validation
 pydantic==2.7.4
-pydantic-settings==2.3.3
+pydantic-settings==2.16.4
 python-dotenv==1.0.1
 
 # API & WebSocket
